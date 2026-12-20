@@ -44,7 +44,15 @@ const t0 = Date.now();
 const report = [];
 const active = sources.filter(s => s.enabled !== false);
 
-const eventResults = await Promise.all(active.filter(s => s.type !== 'news').map(async src => {
+// Run sources a few at a time: hundreds of feeds at once overload small sites and the runner's network.
+async function pool(items, size, fn) {
+  const out = new Array(items.length); let next = 0;
+  await Promise.all(Array.from({ length: Math.min(size, items.length) }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await fn(items[i]); }
+  }));
+  return out;
+}
+const eventResults = await pool(active.filter(s => s.type !== 'news'), 24, async src => {
   const adapter = EVENT_ADAPTERS[src.type];
   if (!adapter) { report.push({ id: src.id, name: src.name, ok: false, count: 0, error: `unknown type ${src.type}` }); return []; }
   try {
@@ -60,7 +68,7 @@ const eventResults = await Promise.all(active.filter(s => s.type !== 'news').map
     log(`  ✗ ${src.id}: ${redact(e.message)}`);
     return [];
   }
-}));
+});
 
 const newsResults = await Promise.all(active.filter(s => s.type === 'news').map(async src => {
   try { return await withTimeout(newsAdapter(src, ctx), 30000, src.id); } catch (e) { log(`  ✗ ${src.id}: ${redact(e.message)}`); return []; }

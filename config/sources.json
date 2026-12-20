@@ -2065,7 +2065,9 @@
       "url": "https://blackstoneheritagecorridor.org",
       "address": "Woonsocket, RI",
       "defaultCategory": "outdoors",
-      "_found": "towns medium"
+      "_found": "towns medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "town-of-westerly-calendar",
@@ -2758,7 +2760,9 @@
       "address": "Lincoln, MA",
       "free": true,
       "defaultCategory": "learn",
-      "_found": "sweep2 medium"
+      "_found": "sweep2 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "topsfield-town-library",
@@ -3061,7 +3065,9 @@
       "url": "https://lex250.org/lex-250-events/?ical=1",
       "address": "Lexington, MA",
       "defaultCategory": "community",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "visit-concord",
@@ -3124,7 +3130,9 @@
       "url": "https://communitymusicworks.org",
       "address": "Providence, RI",
       "defaultCategory": "music",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "childrens-museum-nh",
@@ -3169,7 +3177,9 @@
       "url": "https://woodsholemuseum.org",
       "address": "579 Woods Hole Rd, Woods Hole, MA",
       "defaultCategory": "learn",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "house-of-seven-gables",
@@ -3178,7 +3188,9 @@
       "url": "https://7gables.org",
       "address": "115 Derby St, Salem, MA",
       "defaultCategory": "learn",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "scituate-historical-society",
@@ -3187,7 +3199,9 @@
       "url": "https://scituatehistoricalsociety.org",
       "address": "Scituate, MA",
       "defaultCategory": "learn",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "dance-complex",
@@ -3297,7 +3311,9 @@
       "url": "https://greennewton.org/events-calendar/?ical=1",
       "address": "Newton, MA",
       "defaultCategory": "outdoors",
-      "_found": "sweep3 medium"
+      "_found": "sweep3 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     },
     {
       "id": "waltham-philharmonic",
@@ -3576,7 +3592,9 @@
       "url": "https://aicnh.org",
       "address": "1 Governors Ln, Exeter, NH",
       "defaultCategory": "learn",
-      "_found": "sweep3 high"
+      "_found": "sweep3 high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (403/410/520)."
     }
   ]
 }
