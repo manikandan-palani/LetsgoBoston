@@ -1,5 +1,5 @@
 {
-  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: ticketmaster, seatgeek, bibliocommons, trumba, localist, livewhale, tribe, ics, rss-events, boston-gov, news. 'borough' is the area hint used when an event has no address (one of the area names in src/core.js). 'campus': true drops deadlines, trainings, online-only and away events. 'images': true shows the source's photos (only for sources whose terms allow it). 'enabled': false turns a source off.",
+  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: civicplus (town calendars), ticketmaster, seatgeek, bibliocommons, trumba, localist, livewhale, tribe, ics, rss-events, boston-gov, news. 'borough' is the area hint used when an event has no address (one of the area names in src/core.js). 'campus': true drops deadlines, trainings, online-only and away events. 'images': true shows the source's photos (only for sources whose terms allow it). 'enabled': false turns a source off.",
   "sources": [
     {
       "id": "ticketmaster",
@@ -98,6 +98,79 @@
       "url": "https://www.downtownworcester.org",
       "borough": "Worcester area",
       "defaultCategory": "community"
+    },
+    {
+      "id": "see-plymouth",
+      "name": "See Plymouth",
+      "type": "tribe",
+      "url": "https://seeplymouth.com",
+      "borough": "South Shore",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "hingham-anchor",
+      "name": "Hingham Anchor community calendar",
+      "type": "tribe",
+      "url": "https://www.hinghamanchor.com",
+      "borough": "South Shore",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "weymouth-history",
+      "name": "Weymouth Historical Society",
+      "type": "tribe",
+      "url": "https://www.weymouthhistoricalsociety.org",
+      "venue": "Weymouth Historical Society",
+      "address": "Weymouth, MA",
+      "borough": "South Shore",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "braintree",
+      "name": "Town of Braintree",
+      "type": "civicplus",
+      "url": "https://braintreema.gov",
+      "address": "Braintree, MA",
+      "borough": "South Shore"
+    },
+    {
+      "id": "nh-audubon",
+      "name": "NH Audubon",
+      "type": "tribe",
+      "url": "https://nhaudubon.org",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "nashua",
+      "name": "City of Nashua",
+      "type": "civicplus",
+      "url": "https://www.nashuanh.gov",
+      "address": "Nashua, NH",
+      "borough": "New Hampshire"
+    },
+    {
+      "id": "concord-nh",
+      "name": "City of Concord, NH",
+      "type": "civicplus",
+      "url": "https://www.concordnh.gov",
+      "address": "Concord, NH",
+      "borough": "New Hampshire"
+    },
+    {
+      "id": "exeter-nh",
+      "name": "Town of Exeter, NH",
+      "type": "civicplus",
+      "url": "https://www.exeternh.gov",
+      "address": "Exeter, NH",
+      "borough": "New Hampshire"
+    },
+    {
+      "id": "hampton-nh",
+      "name": "Town of Hampton, NH",
+      "type": "civicplus",
+      "url": "https://www.hamptonnh.gov",
+      "address": "Hampton, NH",
+      "borough": "New Hampshire"
     },
     {
       "id": "ecori",

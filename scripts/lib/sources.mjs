@@ -173,7 +173,8 @@ async function tribe(src, ctx) {
         end: normTime(e.end_date),
         allDay: !!e.all_day,
         venue: v.venue,
-        address: [v.address, v.city, v.zip].filter(Boolean).join(', '),
+        // Only trust the state when it's one of ours: organizers often leave a wrong default ("Beverly, CA").
+        address: [v.address, v.city, [/^(MA|RI|NH|Massachusetts|Rhode Island|New Hampshire)$/i.test(v.stateprovince || v.state || '') ? v.stateprovince || v.state : '', v.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '),
         zip: v.zip,
         lat: v.geo_lat ? +(+v.geo_lat).toFixed(5) : undefined,
         lon: v.geo_lng ? +(+v.geo_lng).toFixed(5) : undefined,
@@ -379,7 +380,48 @@ async function bostonGov(src, ctx) {
   }).filter(Boolean);
 }
 
-export const EVENT_ADAPTERS = { ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
+/* ---------------- CivicPlus town calendars (Calendar.aspx RSS) ---------------- */
+
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+const TOWN_NOISE = /^\*|\b(cancell?ed|postponed|committee|subcommittee|board of|aldermen|selectboard|select board|selectmen|council|commission|hearing|budget|offices? closed|closed for|trash|recycling pickup|aa meeting|tutoring|driving school|rental|private|month of|calendar|retirement board|holiday hours|offices? close|transfer station|closed)\b|^(christmas|new year'?s day|thanksgiving|memorial day|labor day|veterans day|independence day|juneteenth|martin luther king.*|presidents'? day)$/i;
+function cpDate(str) {
+  const m = String(str || '').match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
+  return m && MONTHS[m[1].toLowerCase()] ? `${m[3]}-${String(MONTHS[m[1].toLowerCase()]).padStart(2, '0')}-${m[2].padStart(2, '0')}` : null;
+}
+function cpTime(str) {
+  const m = String(str || '').match(/(\d{1,2}):(\d{2})\s*([AP]M)/i);
+  if (!m) return null;
+  let h = +m[1] % 12; if (/p/i.test(m[3])) h += 12;
+  return `${String(h).padStart(2, '0')}:${m[2]}`;
+}
+async function civicplus(src, ctx) {
+  const town = String(src.address || '').split(',')[0].trim() || 'zzz';
+  const xml = await ctx.fetchText(`${src.url.replace(/\/$/, '')}/RSSFeed.aspx?ModID=58&CID=${src.cid || 'All-calendar.xml'}`);
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
+    const tag = n => decode((it.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`)) || [])[1] || '').trim();
+    const title = tag('title');
+    if (!title || TOWN_NOISE.test(title) || CIVIC_NOISE.test(title)) return null;
+    const dates = tag('calendarEvent:EventDates').split(/\s+-\s+/);
+    const d0 = cpDate(dates[0]); const d1 = cpDate(dates[1]) || d0;
+    if (!d0) return null;
+    const [t0, t1] = tag('calendarEvent:EventTimes').split(/\s+-\s+/).map(cpTime);
+    // "15 Loudon RoadConcord, NH 03301": CivicPlus drops the line break between street and town.
+    const loc = tag('calendarEvent:Location').replace(/\s+/g, ' ').replace(/([a-z.)])([A-Z][A-Za-z .]+,\s*[A-Z]{2}\s*\d{5})/, '$1, $2');
+    return {
+      title,
+      start: `${d0}T${t0 || '00:00'}`,
+      end: t1 ? `${d1}T${t1}` : d1 !== d0 ? `${d1}T23:59` : null,
+      allDay: !t0,
+      venue: loc.replace(new RegExp(`[\\s,]*${town}\\s*,\\s*[A-Z]{2}\\b.*$`, 'i'), '').trim() || src.venue || town,
+      address: loc || src.address,
+      url: tag('link'),
+      desc: '',
+      free: /\bfree\b/i.test(title) || undefined,
+    };
+  }).filter(Boolean);
+}
+
+export const EVENT_ADAPTERS = { civicplus,  ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
 
 /* ---------------- Editorial headlines (title + link only) ---------------- */
 
