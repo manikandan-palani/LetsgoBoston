@@ -2174,6 +2174,792 @@
       "address": "Lexington, MA",
       "defaultCategory": "community",
       "_found": "towns medium"
+    },
+    {
+      "id": "chelmsford-public-library",
+      "name": "Chelmsford Public Library",
+      "type": "assabet",
+      "url": "https://chelmsfordlibrary.assabetinteractive.com",
+      "address": "Chelmsford, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "tewksbury-public-library",
+      "name": "Tewksbury Public Library",
+      "type": "assabet",
+      "url": "https://tewksburypl.assabetinteractive.com",
+      "address": "Tewksbury, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "concord-free-public-library",
+      "name": "Concord Free Public Library",
+      "type": "assabet",
+      "url": "https://concordlibrary.assabetinteractive.com",
+      "address": "Concord, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "winchester-public-library",
+      "name": "Winchester Public Library",
+      "type": "assabet",
+      "url": "https://winpublib.assabetinteractive.com",
+      "address": "Winchester, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "peabody-institute-library",
+      "name": "Peabody Institute Library",
+      "type": "assabet",
+      "url": "https://peabodylibrary.assabetinteractive.com",
+      "address": "Peabody, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "nashua-public-library",
+      "name": "Nashua Public Library",
+      "type": "ics",
+      "url": "https://nashualibrary.libcal.com/ical_subscribe.php?src=p&cid=18181",
+      "address": "Nashua, NH",
+      "venue": "Nashua Public Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "chelmsford-library-libcal",
+      "name": "Chelmsford Public Library (LibCal)",
+      "type": "ics",
+      "url": "https://chelmsfordlibrary.libcal.com/ical_subscribe.php?src=p&cid=12853",
+      "address": "Chelmsford, MA",
+      "venue": "Chelmsford Public Library (LibCal)",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "wellesley-free-library",
+      "name": "Wellesley Free Library",
+      "type": "ics",
+      "url": "https://wellesleyfreelibrary.libcal.com/ical_subscribe.php?src=p&cid=15041",
+      "address": "Wellesley, MA",
+      "venue": "Wellesley Free Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "beverly-public-library",
+      "name": "Beverly Public Library",
+      "type": "assabet",
+      "url": "https://beverlypubliclibrary.assabetinteractive.com",
+      "address": "Beverly, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "danvers-peabody-institute-library",
+      "name": "Peabody Institute Library, Danvers",
+      "type": "assabet",
+      "url": "https://danverslibrary.assabetinteractive.com",
+      "address": "Danvers, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "newburyport-public-library",
+      "name": "Newburyport Public Library",
+      "type": "assabet",
+      "url": "https://newburyportpl.assabetinteractive.com",
+      "address": "Newburyport, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "sturgis-library",
+      "name": "Sturgis Library",
+      "type": "tribe",
+      "url": "https://www.sturgislibrary.org",
+      "address": "3090 Main St, Barnstable, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-yarmouth-calendar",
+      "name": "Town of Yarmouth Calendar",
+      "type": "civicplus",
+      "url": "https://www.yarmouth.ma.us",
+      "address": "Yarmouth, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-bedford-nh-calendar",
+      "name": "Town of Bedford NH Calendar",
+      "type": "civicplus",
+      "url": "https://www.bedfordnh.gov",
+      "address": "Bedford, NH",
+      "defaultCategory": "community",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-windham-nh-calendar",
+      "name": "Town of Windham NH Calendar (incl. Nesmith Library, Recreation)",
+      "type": "civicplus",
+      "url": "https://www.windhamnh.gov",
+      "address": "Windham, NH",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-mansfield-calendar",
+      "name": "Town of Mansfield Calendar",
+      "type": "civicplus",
+      "url": "https://www.mansfieldma.com",
+      "address": "Mansfield, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-sharon-calendar",
+      "name": "Town of Sharon Calendar",
+      "type": "civicplus",
+      "url": "https://www.sharonma.gov",
+      "address": "Sharon, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-canton-calendar",
+      "name": "Town of Canton Calendar",
+      "type": "civicplus",
+      "url": "https://www.town.canton.ma.us",
+      "address": "Canton, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-east-greenwich-calendar",
+      "name": "Town of East Greenwich Calendar",
+      "type": "civicplus",
+      "url": "https://www.eastgreenwichri.gov",
+      "address": "East Greenwich, RI",
+      "defaultCategory": "community",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-dennis-calendar",
+      "name": "Town of Dennis Calendar",
+      "type": "civicplus",
+      "url": "https://www.town.dennis.ma.us",
+      "address": "Dennis, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-mashpee-calendar",
+      "name": "Town of Mashpee Calendar",
+      "type": "civicplus",
+      "url": "https://www.mashpeema.gov",
+      "address": "Mashpee, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-bourne-calendar",
+      "name": "Town of Bourne Calendar",
+      "type": "civicplus",
+      "url": "https://www.bourne-ma.gov",
+      "address": "Bourne, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-sandwich-calendar",
+      "name": "Town of Sandwich Calendar",
+      "type": "civicplus",
+      "url": "https://www.sandwichmass.org",
+      "address": "Sandwich, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-merrimack-nh-calendar",
+      "name": "Town of Merrimack NH Calendar",
+      "type": "civicplus",
+      "url": "https://www.merrimacknh.gov",
+      "address": "Merrimack, NH",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-amherst-nh-calendar",
+      "name": "Town of Amherst NH Calendar",
+      "type": "civicplus",
+      "url": "https://www.amherstnh.gov",
+      "address": "Amherst, NH",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-wilmington-ma-calendar",
+      "name": "Town of Wilmington MA Calendar",
+      "type": "civicplus",
+      "url": "https://www.wilmingtonma.gov",
+      "address": "Wilmington, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "town-of-billerica-calendar",
+      "name": "Town of Billerica Calendar",
+      "type": "civicplus",
+      "url": "https://www.town.billerica.ma.us",
+      "address": "Billerica, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "town-of-westborough-calendar",
+      "name": "Town of Westborough Calendar",
+      "type": "civicplus",
+      "url": "https://www.town.westborough.ma.us",
+      "address": "Westborough, MA",
+      "defaultCategory": "community",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "wilmington-memorial-library",
+      "name": "Wilmington Memorial Library",
+      "type": "ics",
+      "url": "https://wilmlibrary.libnet.info/feeds?data=eyJmZWVkVHlwZSI6ImljYWwiLCJmaWx0ZXJzIjp7ImxvY2F0aW9uIjpbImFsbCJdLCJhZ2VzIjpbImFsbCJdLCJ0eXBlcyI6WyJhbGwiXSwidGFncyI6W10sInRlcm0iOiIiLCJkYXlzIjozMH19",
+      "address": "175 Middlesex Ave, Wilmington, MA",
+      "venue": "Wilmington Memorial Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "lucius-beebe-memorial-library",
+      "name": "Lucius Beebe Memorial Library",
+      "type": "assabet",
+      "url": "https://wakefieldlibrary.assabetinteractive.com",
+      "address": "Wakefield, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "nevins-memorial-library",
+      "name": "Nevins Memorial Library",
+      "type": "assabet",
+      "url": "https://nevinslibrary.assabetinteractive.com",
+      "address": "Methuen, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "stevens-memorial-library",
+      "name": "Stevens Memorial Library",
+      "type": "assabet",
+      "url": "https://stevensmemlib.assabetinteractive.com",
+      "address": "North Andover, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "jv-fletcher-library",
+      "name": "J.V. Fletcher Library",
+      "type": "assabet",
+      "url": "https://westfordlibrary.assabetinteractive.com",
+      "address": "Westford, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "milton-public-library",
+      "name": "Milton Public Library",
+      "type": "ics",
+      "url": "https://miltonlibrary.libcal.com/ical_subscribe.php?src=p&cid=20657",
+      "address": "Milton, MA",
+      "venue": "Milton Public Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "brewster-ladies-library",
+      "name": "Brewster Ladies Library",
+      "type": "assabet",
+      "url": "https://brewsterladieslibrary.assabetinteractive.com",
+      "address": "Brewster, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "sandwich-public-library",
+      "name": "Sandwich Public Library",
+      "type": "assabet",
+      "url": "https://sandwichpubliclibrary.assabetinteractive.com",
+      "address": "Sandwich, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "yarmouth-town-libraries",
+      "name": "Yarmouth Town Libraries",
+      "type": "ics",
+      "url": "https://yarmouthlibraries.libcal.com/ical_subscribe.php?src=p&cid=20976",
+      "address": "Yarmouth, MA",
+      "venue": "Yarmouth Town Libraries",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "derry-public-library",
+      "name": "Derry Public Library",
+      "type": "assabet",
+      "url": "https://derrypl.assabetinteractive.com",
+      "address": "Derry, NH",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "kelley-library-salem-nh",
+      "name": "Kelley Library",
+      "type": "assabet",
+      "url": "https://kelleylibrary.assabetinteractive.com",
+      "address": "Salem, NH",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "rodgers-memorial-library",
+      "name": "Rodgers Memorial Library",
+      "type": "ics",
+      "url": "https://events.rodgerslibrary.org/ical_subscribe.php?src=p&cid=1281",
+      "address": "Hudson, NH",
+      "venue": "Rodgers Memorial Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "attleboro-public-library",
+      "name": "Attleboro Public Library",
+      "type": "ics",
+      "url": "https://attleborolibrary.libcal.com/ical_subscribe.php?src=p&cid=21308",
+      "address": "Attleboro, MA",
+      "venue": "Attleboro Public Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "lynnfield-public-library",
+      "name": "Lynnfield Public Library",
+      "type": "assabet",
+      "url": "https://lynnfieldlibrary.assabetinteractive.com",
+      "address": "Lynnfield, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "ipswich-public-library",
+      "name": "Ipswich Public Library",
+      "type": "assabet",
+      "url": "https://ipswichlibrary.assabetinteractive.com",
+      "address": "Ipswich, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "amesbury-public-library",
+      "name": "Amesbury Public Library",
+      "type": "assabet",
+      "url": "https://amesburylibrary.assabetinteractive.com",
+      "address": "Amesbury, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "hamilton-wenham-public-library",
+      "name": "Hamilton-Wenham Public Library",
+      "type": "assabet",
+      "url": "https://hwlibrary.assabetinteractive.com",
+      "address": "South Hamilton, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "flint-memorial-library",
+      "name": "Flint Memorial Library",
+      "type": "assabet",
+      "url": "https://flintmemoriallibrary.assabetinteractive.com",
+      "address": "North Reading, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "medfield-public-library",
+      "name": "Medfield Public Library",
+      "type": "assabet",
+      "url": "https://medfieldpubliclibrary.assabetinteractive.com",
+      "address": "Medfield, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "holliston-public-library",
+      "name": "Holliston Public Library",
+      "type": "assabet",
+      "url": "https://hollistonlibrary.assabetinteractive.com",
+      "address": "Holliston, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "wayland-free-public-library",
+      "name": "Wayland Free Public Library",
+      "type": "assabet",
+      "url": "https://waylandlibrary.assabetinteractive.com",
+      "address": "Wayland, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "groton-public-library",
+      "name": "Groton Public Library",
+      "type": "assabet",
+      "url": "https://gpl.assabetinteractive.com",
+      "address": "Groton, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "salem-public-library",
+      "name": "Salem Public Library",
+      "type": "assabet",
+      "url": "https://salempl.assabetinteractive.com",
+      "address": "370 Essex St, Salem, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "moses-greeley-parker-library",
+      "name": "Moses Greeley Parker Memorial Library (Dracut)",
+      "type": "assabet",
+      "url": "https://dracutlibrary.assabetinteractive.com",
+      "address": "Dracut, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "milford-town-library",
+      "name": "Milford Town Library",
+      "type": "assabet",
+      "url": "https://milfordtownlibrary.assabetinteractive.com",
+      "address": "Milford, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "northborough-free-library",
+      "name": "Northborough Free Library",
+      "type": "assabet",
+      "url": "https://northboroughlibrary.assabetinteractive.com",
+      "address": "Northborough, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "bedford-free-public-library",
+      "name": "Bedford Free Public Library",
+      "type": "assabet",
+      "url": "https://bedfordlibrary.assabetinteractive.com",
+      "address": "Bedford, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "leominster-public-library",
+      "name": "Leominster Public Library",
+      "type": "assabet",
+      "url": "https://leominsterlibrary.assabetinteractive.com",
+      "address": "Leominster, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "auburn-public-library",
+      "name": "Auburn Public Library",
+      "type": "assabet",
+      "url": "https://auburnlibrary.assabetinteractive.com",
+      "address": "369 Southbridge St, Auburn, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "lincoln-public-library",
+      "name": "Lincoln Public Library",
+      "type": "tribe",
+      "url": "https://lincolnpl.org",
+      "address": "Lincoln, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "topsfield-town-library",
+      "name": "Topsfield Town Library",
+      "type": "assabet",
+      "url": "https://topsfieldlibrary.assabetinteractive.com",
+      "address": "Topsfield, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "rockport-public-library",
+      "name": "Rockport Public Library",
+      "type": "assabet",
+      "url": "https://rockportlibrary.assabetinteractive.com",
+      "address": "Rockport, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "saugus-public-library",
+      "name": "Saugus Public Library",
+      "type": "assabet",
+      "url": "https://sauguspubliclibrary.assabetinteractive.com",
+      "address": "Saugus, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "revere-public-library",
+      "name": "Revere Public Library",
+      "type": "assabet",
+      "url": "https://reverepubliclibrary.assabetinteractive.com",
+      "address": "Revere, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "manchester-by-the-sea-public-library",
+      "name": "Manchester-by-the-Sea Public Library",
+      "type": "assabet",
+      "url": "https://manchesterpl.assabetinteractive.com",
+      "address": "Manchester-by-the-Sea, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "portsmouth-free-public-library-ri",
+      "name": "Portsmouth Free Public Library",
+      "type": "assabet",
+      "url": "https://portsmouthlibrary.assabetinteractive.com",
+      "address": "2658 East Main Rd, Portsmouth, RI",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "warwick-public-library",
+      "name": "Warwick Public Library",
+      "type": "ics",
+      "url": "https://warwicklibrary.libcal.com/ical_subscribe.php?src=p&cid=18205",
+      "address": "Warwick, RI",
+      "venue": "Warwick Public Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "thayer-public-library",
+      "name": "Thayer Public Library",
+      "type": "ics",
+      "url": "https://thayerpubliclibrary.libcal.com/ical_subscribe.php?src=p&cid=21033",
+      "address": "798 Washington St, Braintree, MA",
+      "venue": "Thayer Public Library",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "paul-pratt-memorial-library",
+      "name": "Paul Pratt Memorial Library",
+      "type": "civicplus",
+      "url": "https://www.cohassetlibrary.org",
+      "address": "35 Ripley Rd, Cohasset, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "public-library-of-brookline",
+      "name": "Public Library of Brookline",
+      "type": "ics",
+      "url": "https://brooklinelibrary.libcal.com/ical_subscribe.php?src=p&cid=20102",
+      "address": "Brookline, MA",
+      "venue": "Public Library of Brookline",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "sherborn-library",
+      "name": "Sherborn Library",
+      "type": "assabet",
+      "url": "https://sherbornma.assabetinteractive.com",
+      "address": "Sherborn, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "ayer-library",
+      "name": "Ayer Library",
+      "type": "assabet",
+      "url": "https://ayerlibrary.assabetinteractive.com",
+      "address": "Ayer, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "lawrence-library-pepperell",
+      "name": "Lawrence Library",
+      "type": "assabet",
+      "url": "https://lawrencelibrary.assabetinteractive.com",
+      "address": "Pepperell, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "boxford-town-library",
+      "name": "Boxford Town Library",
+      "type": "assabet",
+      "url": "https://boxfordlibrary.assabetinteractive.com",
+      "address": "Boxford, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "burlington-public-library",
+      "name": "Burlington Public Library",
+      "type": "assabet",
+      "url": "https://burlington.assabetinteractive.com",
+      "address": "22 Sears St, Burlington, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "winthrop-public-library",
+      "name": "Winthrop Public Library",
+      "type": "assabet",
+      "url": "https://winthroppubliclibrary.assabetinteractive.com",
+      "address": "Winthrop, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "bancroft-memorial-library",
+      "name": "Bancroft Memorial Library",
+      "type": "assabet",
+      "url": "https://hopedale-ma.assabetinteractive.com",
+      "address": "Hopedale, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "beaman-memorial-library",
+      "name": "Beaman Memorial Public Library",
+      "type": "assabet",
+      "url": "https://beamanlibrary.assabetinteractive.com",
+      "address": "West Boylston, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "thayer-memorial-library-lancaster",
+      "name": "Thayer Memorial Library",
+      "type": "assabet",
+      "url": "https://thayermemoriallibrary.assabetinteractive.com",
+      "address": "Lancaster, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 high"
+    },
+    {
+      "id": "taft-public-library",
+      "name": "Taft Public Library",
+      "type": "civicplus",
+      "url": "https://www.taftpubliclibrary.org",
+      "address": "29 North Ave, Mendon, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
+    },
+    {
+      "id": "georgetown-peabody-library",
+      "name": "Georgetown Peabody Library",
+      "type": "assabet",
+      "url": "https://georgetownpl.assabetinteractive.com",
+      "address": "Georgetown, MA",
+      "free": true,
+      "defaultCategory": "learn",
+      "_found": "sweep2 medium"
     }
   ]
 }
