@@ -2245,7 +2245,9 @@
       "venue": "Chelmsford Public Library (LibCal)",
       "free": true,
       "defaultCategory": "learn",
-      "_found": "sweep2 medium"
+      "_found": "sweep2 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "wellesley-free-library",
@@ -2333,7 +2335,9 @@
       "url": "https://www.mansfieldma.com",
       "address": "Mansfield, MA",
       "defaultCategory": "community",
-      "_found": "sweep2 high"
+      "_found": "sweep2 high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "town-of-sharon-calendar",
@@ -2378,7 +2382,9 @@
       "url": "https://www.mashpeema.gov",
       "address": "Mashpee, MA",
       "defaultCategory": "community",
-      "_found": "sweep2 high"
+      "_found": "sweep2 high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "town-of-bourne-calendar",
@@ -2387,7 +2393,9 @@
       "url": "https://www.bourne-ma.gov",
       "address": "Bourne, MA",
       "defaultCategory": "community",
-      "_found": "sweep2 medium"
+      "_found": "sweep2 medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "town-of-sandwich-calendar",
@@ -2405,7 +2413,9 @@
       "url": "https://www.merrimacknh.gov",
       "address": "Merrimack, NH",
       "defaultCategory": "community",
-      "_found": "sweep2 high"
+      "_found": "sweep2 high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "town-of-amherst-nh-calendar",
@@ -2423,7 +2433,9 @@
       "url": "https://www.wilmingtonma.gov",
       "address": "Wilmington, MA",
       "defaultCategory": "community",
-      "_found": "sweep2 high"
+      "_found": "sweep2 high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403)."
     },
     {
       "id": "town-of-billerica-calendar",
