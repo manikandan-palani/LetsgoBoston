@@ -104,7 +104,9 @@
       "name": "ecoRI News community calendar",
       "type": "tribe",
       "url": "https://ecori.org",
-      "defaultCategory": "outdoors"
+      "defaultCategory": "outdoors",
+      "enabled": false,
+      "_note": "Blocks GitHub Actions (HTTP 403), so this is off."
     },
     {
       "id": "harvard",
