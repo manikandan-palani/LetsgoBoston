@@ -2972,6 +2972,611 @@
       "free": true,
       "defaultCategory": "learn",
       "_found": "sweep2 medium"
+    },
+    {
+      "id": "whoi-events",
+      "name": "Woods Hole Oceanographic Institution events",
+      "type": "tribe",
+      "url": "https://www.whoi.edu",
+      "address": "Falmouth, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "coastal-studies-ptown",
+      "name": "Center for Coastal Studies",
+      "type": "tribe",
+      "url": "https://coastalstudies.org",
+      "address": "Provincetown, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "sail-newport",
+      "name": "Sail Newport",
+      "type": "tribe",
+      "url": "https://sailnewport.org",
+      "address": "Newport, RI",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "discover-gloucester",
+      "name": "Discover Gloucester events",
+      "type": "tribe",
+      "url": "https://discovergloucester.com",
+      "address": "Gloucester, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "essex-heritage-rev250",
+      "name": "Essex Heritage (Rev250 events)",
+      "type": "tribe",
+      "url": "https://essexheritage.org/rev250",
+      "address": "Salem, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "save-the-taunton",
+      "name": "Save the Taunton River",
+      "type": "ics",
+      "url": "https://savethetaunton.org/events/?ical=1",
+      "address": "Taunton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "freedoms-way",
+      "name": "Freedom's Way National Heritage Area",
+      "type": "tribe",
+      "url": "https://freedomsway.org",
+      "address": "Devens, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "circle-boston",
+      "name": "Boston Workmen's Circle",
+      "type": "tribe",
+      "url": "https://circleboston.org",
+      "address": "Brookline, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "newton-cultural-alliance",
+      "name": "Newton Cultural Alliance",
+      "type": "tribe",
+      "url": "https://newtonculture.org",
+      "address": "Newton, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "lex250",
+      "name": "Lexington 250",
+      "type": "ics",
+      "url": "https://lex250.org/lex-250-events/?ical=1",
+      "address": "Lexington, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "visit-concord",
+      "name": "Visit Concord events",
+      "type": "tribe",
+      "url": "https://visitconcord.org",
+      "address": "Concord, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "norwood-historical-society",
+      "name": "Norwood Historical Society (F. Holland Day House)",
+      "type": "tribe",
+      "url": "https://norwoodhistoricalsociety.org",
+      "address": "93 Day St, Norwood, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "arlington-historical",
+      "name": "Arlington Historical Society",
+      "type": "tribe",
+      "url": "https://arlingtonhistorical.org",
+      "address": "7 Jason St, Arlington, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "ne-poetry-club",
+      "name": "New England Poetry Club",
+      "type": "tribe",
+      "url": "https://nepoetryclub.org",
+      "address": "Boston, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "center-makor",
+      "name": "Center Makor",
+      "type": "tribe",
+      "url": "https://www.centermakor.org",
+      "address": "Newton, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "greentown-labs",
+      "name": "Greentown Labs events",
+      "type": "tribe",
+      "url": "https://greentownlabs.com",
+      "address": "444 Somerville Ave, Somerville, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "community-musicworks",
+      "name": "Community MusicWorks",
+      "type": "tribe",
+      "url": "https://communitymusicworks.org",
+      "address": "Providence, RI",
+      "defaultCategory": "music",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "childrens-museum-nh",
+      "name": "Children's Museum of New Hampshire",
+      "type": "tribe",
+      "url": "https://childrens-museum.org",
+      "address": "6 Washington St, Dover, NH",
+      "defaultCategory": "kids",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "boston-coffeehouses",
+      "name": "Boston Area Coffeehouse Association (folk coffeehouses)",
+      "type": "tribe",
+      "url": "https://bostoncoffeehouses.org",
+      "address": "Boston, MA",
+      "defaultCategory": "music",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "bruce-freeman-rail-trail",
+      "name": "Friends of the Bruce Freeman Rail Trail",
+      "type": "tribe",
+      "url": "https://brucefreemanrailtrail.org",
+      "address": "Acton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "bacon-free-library",
+      "name": "Bacon Free Library",
+      "type": "tribe",
+      "url": "https://baconfreelibrary.org",
+      "address": "58 Eliot St, Natick, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "woods-hole-museum",
+      "name": "Woods Hole Historical Museum",
+      "type": "tribe",
+      "url": "https://woodsholemuseum.org",
+      "address": "579 Woods Hole Rd, Woods Hole, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "house-of-seven-gables",
+      "name": "The House of the Seven Gables",
+      "type": "tribe",
+      "url": "https://7gables.org",
+      "address": "115 Derby St, Salem, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "scituate-historical-society",
+      "name": "Scituate Historical Society",
+      "type": "tribe",
+      "url": "https://scituatehistoricalsociety.org",
+      "address": "Scituate, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "dance-complex",
+      "name": "The Dance Complex",
+      "type": "ics",
+      "url": "https://www.dancecomplex.org/events-at-dc/?ical=1",
+      "address": "536 Massachusetts Ave, Cambridge, MA",
+      "venue": "The Dance Complex",
+      "defaultCategory": "art",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "portsmouth-ri-historical",
+      "name": "Portsmouth Historical Society (RI)",
+      "type": "tribe",
+      "url": "https://portsmouthhistorical.org",
+      "address": "870 E Main Rd, Portsmouth, RI",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "little-compton-community",
+      "name": "Little Compton events (littlecompton.org)",
+      "type": "tribe",
+      "url": "https://littlecompton.org",
+      "address": "Little Compton, RI",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "nh-farm-museum",
+      "name": "New Hampshire Farm Museum",
+      "type": "tribe",
+      "url": "https://nhfarmmuseum.org",
+      "address": "1305 White Mountain Hwy, Milton, NH",
+      "defaultCategory": "kids",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "boston-cyclists-union",
+      "name": "Boston Cyclists Union",
+      "type": "tribe",
+      "url": "https://bostoncyclistsunion.org",
+      "address": "Boston, MA",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "bay-circuit-trail",
+      "name": "Bay Circuit Trail",
+      "type": "tribe",
+      "url": "https://www.baycircuit.org",
+      "address": "Boston, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "cambridge-common-writers",
+      "name": "Cambridge Common Writers (Lesley MFA) public readings",
+      "type": "ics",
+      "url": "https://cambridgecommonwriters.org/calendar/?ical=1",
+      "address": "Cambridge, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "ymca-greater-boston",
+      "name": "YMCA of Greater Boston",
+      "type": "tribe",
+      "url": "https://ymcaboston.org",
+      "address": "Boston, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "boston-abcd",
+      "name": "Action for Boston Community Development (ABCD)",
+      "type": "tribe",
+      "url": "https://bostonabcd.org",
+      "address": "Boston, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "bikes-not-bombs",
+      "name": "Bikes Not Bombs",
+      "type": "ics",
+      "url": "https://bikesnotbombs.org/calendar/?ical=1",
+      "address": "284 Amory St, Jamaica Plain, MA",
+      "venue": "Bikes Not Bombs",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "city-of-everett",
+      "name": "City of Everett events",
+      "type": "ics",
+      "url": "https://cityofeverett.com/calendar/category/events/?ical=1",
+      "address": "Everett, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "green-newton",
+      "name": "Green Newton",
+      "type": "ics",
+      "url": "https://greennewton.org/events-calendar/?ical=1",
+      "address": "Newton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "waltham-philharmonic",
+      "name": "Waltham Philharmonic Orchestra",
+      "type": "tribe",
+      "url": "https://www.wphil.org",
+      "address": "Waltham, MA",
+      "defaultCategory": "music",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "lwv-waltham",
+      "name": "League of Women Voters Waltham",
+      "type": "tribe",
+      "url": "https://lwvwaltham.org",
+      "address": "Waltham, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "temple-emanuel-newton",
+      "name": "Temple Emanuel (Newton)",
+      "type": "tribe",
+      "url": "https://www.templeemanuel.com",
+      "address": "385 Ward St, Newton, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "boston-synagogue",
+      "name": "The Boston Synagogue",
+      "type": "tribe",
+      "url": "https://bostonsynagogue.org",
+      "address": "55 Martha Rd, Boston, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "sowa-boston",
+      "name": "SoWa Boston (Open Market, Art + Design District)",
+      "type": "tribe",
+      "url": "https://www.sowaboston.com",
+      "address": "460 Harrison Ave, Boston, MA",
+      "defaultCategory": "markets",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "paam",
+      "name": "Provincetown Art Association and Museum (PAAM)",
+      "type": "tribe",
+      "url": "https://paam.org",
+      "address": "460 Commercial St, Provincetown, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "rocky-neck-art-colony",
+      "name": "Rocky Neck Art Colony",
+      "type": "tribe",
+      "url": "https://rockyneckartcolony.org",
+      "address": "6 Wonson St, Gloucester, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "cape-cod-museum-trail",
+      "name": "Cape Cod Museum Trail",
+      "type": "tribe",
+      "url": "https://www.capecodmuseumtrail.com",
+      "address": "Barnstable, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "buzzards-bay-coalition",
+      "name": "Buzzards Bay Coalition",
+      "type": "tribe",
+      "url": "https://savebuzzardsbay.org",
+      "address": "New Bedford, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "lex-observer",
+      "name": "Lexington Observer community calendar",
+      "type": "tribe",
+      "url": "https://lexobserver.org",
+      "address": "Lexington, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "nh-spca",
+      "name": "New Hampshire SPCA",
+      "type": "tribe",
+      "url": "https://nhspca.org",
+      "address": "104 Portsmouth Ave, Stratham, NH",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "new-england-aquarium",
+      "name": "New England Aquarium",
+      "type": "tribe",
+      "url": "https://www.neaq.org",
+      "address": "1 Central Wharf, Boston, MA",
+      "defaultCategory": "kids",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "ne-free-jacks",
+      "name": "New England Free Jacks (Major League Rugby)",
+      "type": "tribe",
+      "url": "https://freejacks.com",
+      "address": "Quincy, MA",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "boston-roller-derby",
+      "name": "Boston Roller Derby",
+      "type": "tribe",
+      "url": "https://bostonrollerderby.com",
+      "address": "Boston, MA",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "adaptive-sports-ne",
+      "name": "Adaptive Sports New England",
+      "type": "tribe",
+      "url": "https://adaptivesportsne.org",
+      "address": "Boston, MA",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "arts-at-the-armory",
+      "name": "Arts at the Armory",
+      "type": "tribe",
+      "url": "https://artsatthearmory.org",
+      "address": "191 Highland Ave, Somerville, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "cache-medford",
+      "name": "Chevalier Auditorium & Cultural Heritage (CACHE) Medford",
+      "type": "ics",
+      "url": "https://www.cacheinmedford.org/event-calendar/?ical=1",
+      "address": "Medford, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "brighton-main-streets",
+      "name": "Brighton Main Streets",
+      "type": "tribe",
+      "url": "https://brightonmainstreets.org",
+      "address": "Boston, MA",
+      "defaultCategory": "community",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "nerfu-rugby",
+      "name": "New England Rugby Football Union",
+      "type": "tribe",
+      "url": "https://nerfu.rugby",
+      "address": "Boston, MA",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "special-olympics-nh",
+      "name": "Special Olympics New Hampshire",
+      "type": "tribe",
+      "url": "https://www.sonh.org",
+      "address": "Manchester, NH",
+      "defaultCategory": "sports",
+      "_found": "sweep3 medium"
+    },
+    {
+      "id": "neponset-watershed",
+      "name": "Neponset River Watershed Association",
+      "type": "tribe",
+      "url": "https://www.neponset.org",
+      "address": "Canton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "aquidneck-land-trust",
+      "name": "Aquidneck Land Trust",
+      "type": "tribe",
+      "url": "https://www.ailt.org",
+      "address": "Middletown, RI",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "piscataquog-land-conservancy",
+      "name": "Piscataquog Land Conservancy",
+      "type": "tribe",
+      "url": "https://www.plcnh.org",
+      "address": "New Boston, NH",
+      "defaultCategory": "outdoors",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "providence-athenaeum",
+      "name": "Providence Athenaeum",
+      "type": "tribe",
+      "url": "https://www.providenceathenaeum.org",
+      "address": "251 Benefit St, Providence, RI",
+      "defaultCategory": "learn",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "highfield-hall",
+      "name": "Highfield Hall & Gardens",
+      "type": "tribe",
+      "url": "https://www.highfieldhallandgardens.org",
+      "address": "56 Highfield Dr, Falmouth, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "south-shore-art-center",
+      "name": "South Shore Art Center",
+      "type": "tribe",
+      "url": "https://www.ssac.org",
+      "address": "119 Ripley Rd, Cohasset, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "woodman-museum",
+      "name": "Woodman Museum",
+      "type": "tribe",
+      "url": "https://www.woodmanmuseum.org",
+      "address": "182 Central Ave, Dover, NH",
+      "defaultCategory": "learn",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "manchester-historic-assoc",
+      "name": "Manchester Historic Association (Millyard Museum)",
+      "type": "tribe",
+      "url": "https://www.manchesterhistoric.org",
+      "address": "200 Bedford St, Manchester, NH",
+      "defaultCategory": "learn",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "art-complex-museum",
+      "name": "Art Complex Museum",
+      "type": "tribe",
+      "url": "https://www.artcomplex.org",
+      "address": "189 Alden St, Duxbury, MA",
+      "defaultCategory": "art",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "loring-greenough-house",
+      "name": "Loring Greenough House",
+      "type": "tribe",
+      "url": "https://www.loring-greenough.org",
+      "address": "12 South St, Jamaica Plain, MA",
+      "defaultCategory": "learn",
+      "_found": "sweep3 high"
+    },
+    {
+      "id": "american-independence-center",
+      "name": "American Independence Center (formerly American Independence Museum)",
+      "type": "tribe",
+      "url": "https://aicnh.org",
+      "address": "1 Governors Ln, Exeter, NH",
+      "defaultCategory": "learn",
+      "_found": "sweep3 high"
     }
   ]
 }
