@@ -140,13 +140,15 @@ async function ics(src, ctx) {
     let end = v.DTEND?.t || null;
     // An event running for days (e.g. a donation drive) shows from today, not from the past.
     const start = s.slice(0, 10) < today && end && end.slice(0, 10) >= today ? `${today}T${s.slice(11)}` : s;
-    const loc = (v.LOCATION || '').replace(/\n/g, ', ');
+    const loc = (v.LOCATION || '').replace(/\n/g, ', ').replace(/\s*-\s*$/, '').trim();
+    if (src.venue && /virtual|online|zoom/i.test(loc)) return null;
+    if (/^cancel/i.test(v.SUMMARY || '')) return null;
     return {
       title: v.SUMMARY,
       start, end,
       allDay: v.DTSTART.allDay,
-      venue: loc.split(',')[0],
-      address: loc,
+      venue: src.venue ? [src.venue, loc && !loc.includes(src.venue) ? loc : ''].filter(Boolean).join(' · ').slice(0, 100) : loc.split(',')[0],
+      address: src.venue ? src.address || loc : loc,
       url: v.URL || (v.DESCRIPTION?.match(/https?:\/\/\S+/) || [])[0],
       desc: v.DESCRIPTION,
       tags: v.CATEGORIES || [],
@@ -163,7 +165,12 @@ async function tribe(src, ctx) {
   for (let page = 1; page <= 6; page++) {
     const url = `${src.url.replace(/\/$/, '')}/wp-json/tribe/events/v1/events?per_page=50&page=${page}&start_date=${today}&end_date=${addDays(today, ctx.daysAhead)}`;
     let j;
-    try { j = await ctx.fetchJson(url); } catch (e) { if (page > 1) break; throw e; }
+    try { j = await ctx.fetchJson(url); } catch (e) {
+      if (page > 1) break;
+      // REST API turned off: the plugin's own iCal export of the list view still works on most sites.
+      const base = src.url.replace(/\/$/, '');
+      return ics({ ...src, url: src.icalUrl || `${base}${/\/(events?|calendar)[^/]*$/.test(base) ? '' : '/events'}/?ical=1&eventDisplay=list` }, ctx);
+    }
     for (const e of j.events || []) {
       const v = Array.isArray(e.venue) ? {} : (e.venue || {});
       const cost = e.cost_details?.values?.map(Number).filter(n => !isNaN(n)) || [];
@@ -612,7 +619,105 @@ async function mos(src, ctx) {
   return out;
 }
 
-export const EVENT_ADAPTERS = { 'mass-audubon': massAudubon, somerville, cambridge, mfa, ica, mos, civicplus,  ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
+// College athletics (SIDEARM sites publish one calendar file for all sports). Home games only.
+async function sidearm(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  const until = addDays(today, ctx.daysAhead);
+  const raw = parseICS(await ctx.fetchText(`${src.url.replace(/\/$/, '')}/calendar.ashx/calendar.ics`));
+  const out = [];
+  for (const v of raw) {
+    const start = v.DTSTART?.t;
+    let title = String(v.SUMMARY || '').replace(/^\[[A-Z]+\]\s*/, '').trim();
+    if (!start || start.slice(0, 10) < today || start.slice(0, 10) > until) continue;
+    if (!/\svs\.?\s/i.test(title) || /\s(at|@)\s/.test(title)) continue; // away games and tournaments elsewhere
+    if (src.school) title = title.replace(src.school, src.short || src.school);
+    title = title.replace(/\s+/g, ' ');
+    const loc = String(v.LOCATION || '').replace(/\s*[|/\n]\s*/g, ', ').trim();
+    const lm = loc.replace(/,\s*Mass\.?(?=,|$)/, ', MA').replace(/,\s*R\.\s?I\.?(?=,|$)/, ', RI').replace(/,\s*N\.\s?H\.?(?=,|$)/, ', NH').match(/^(.+?,\s*[A-Z]{2})\b,?\s*(.*)$/);
+    const place = lm ? lm[1] : loc, hall = lm ? lm[2] : '';
+    if (/,\s*(?!MA\b|RI\b|NH\b)[A-Z]{2}\b/.test(place || '')) continue; // neutral site out of the region
+    out.push({
+      title, start, end: v.DTEND?.t || null, allDay: v.DTSTART.allDay,
+      venue: hall || src.venue || place || '', address: place || '',
+      url: v.URL || src.url, desc: '', tags: ['College sports'], hintCats: ['sports'],
+      free: src.free,
+    });
+  }
+  return out;
+}
+
+// Boston food truck schedule (City of Boston open data, public domain). Weekly slots, shown for the next week.
+const WEEKDAY = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+async function bostonFoodTrucks(src, ctx) {
+  const j = await ctx.fetchJson(`https://data.boston.gov/api/3/action/datastore_search?resource_id=${src.resource}&limit=1000`);
+  const today = nowNy().slice(0, 10);
+  const dow0 = new Date(`${today}T12:00:00Z`).getUTCDay();
+  const out = [];
+  for (const r of j.result?.records || []) {
+    const wd = WEEKDAY.indexOf(String(r.Day || '').trim().toLowerCase());
+    if (wd < 0 || !r.Truck) continue;
+    const [t0, t1] = timeRange(r.Hours || '');
+    for (let k = 0; k < (src.days || 7); k++) {
+      if ((dow0 + k) % 7 !== wd) continue;
+      const day = addDays(today, k);
+      out.push({
+        title: `${String(r.Truck).trim()} food truck`,
+        start: `${day}T${t0 || (r.Time === 'Dinner' ? '17:00' : '11:00')}`,
+        end: t1 ? `${day}T${t1}` : null,
+        venue: String(r.Location || '').trim(), address: `${r.Pinpoint ? r.Pinpoint + ', ' : ''}Boston, MA`,
+        lat: +r.y || undefined, lon: +r.x || undefined,
+        url: r.Link || 'https://www.boston.gov/departments/small-business-development/city-boston-food-trucks-schedule',
+        desc: `${r.Time || ''} · ${r.Hours || ''}${r.Notes ? ' · ' + r.Notes : ''}`.replace(/^ · /, ''),
+        tags: ['Food truck'], hintCats: ['food'],
+      });
+    }
+  }
+  return out;
+}
+
+// Library calendars hosted by Assabet Interactive (Framingham, Waltham, Medford, Malden…): month pages.
+const MONTH_NAMES = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+async function assabet(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  const until = addDays(today, ctx.daysAhead);
+  const out = [];
+  for (let k = 0; k < 2; k++) {
+    const d = new Date(`${today.slice(0, 7)}-15T12:00:00Z`); d.setUTCMonth(d.getUTCMonth() + k);
+    const y = d.getUTCFullYear(), mo = d.getUTCMonth();
+    let html;
+    try { html = await ctx.fetchText(`${src.url.replace(/\/$/, '')}/calendar/${y}-${MONTH_NAMES[mo]}/`); } catch (e) { if (k) break; throw e; }
+    for (const ev of html.split('<div class="listing-event ').slice(1)) {
+      const dayTxt = strip((ev.match(/class="event-day">([\s\S]*?)<\/span>/) || [])[1]);
+      const dm = dayTxt.match(/([A-Za-z]+)\s+(\d{1,2})/);
+      const mIdx = dm ? MONTH_NAMES.indexOf(dm[1].toLowerCase()) : -1;
+      if (mIdx < 0) continue;
+      const yr = mIdx < mo - 6 ? y + 1 : y;
+      const day = `${yr}-${two(mIdx + 1)}-${two(dm[2])}`;
+      if (day < today || day > until) continue;
+      const timeTxt = strip(((ev.match(/class="event-time">([\s\S]*?)<\/span>/) || [])[1] || '').replace(/&[mn]dash;|—|–/g, '-'));
+      const [t0, t1] = /all day/i.test(timeTxt) ? [] : timeRange(timeTxt);
+      const a = ev.match(/<h3><a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+      if (!a) continue;
+      const room = strip((ev.match(/event-location-location">([\s\S]*?)<\/span>/) || [])[1]);
+      const branch = strip((ev.match(/event-location-branch">([\s\S]*?)<\/span>/) || [])[1]);
+      const addr = strip((ev.match(/event-location-address">([\s\S]*?)<\/span>/) || [])[1]).replace(/,\s*(\d{5})$/, ' $1');
+      const cats = [...(ev.slice(0, 400).matchAll(/category-([a-z0-9-]+)/g))].map(m => m[1]);
+      if (/virtual|online|zoom/i.test(room + ' ' + branch) || /^(closed|library closed|cancel)/i.test(strip(a[2]))) continue;
+      out.push({
+        title: strip(a[2]), start: `${day}T${t0 || '00:00'}`, end: t1 ? `${day}T${t1}` : null, allDay: !t0,
+        venue: [branch || src.venue, room].filter(Boolean).join(' · ') || src.venue,
+        address: addr || src.address, url: a[1],
+        desc: strip((ev.match(/event-description-excerpt">([\s\S]*?)<\/div>/) || [])[1]).replace(/Learn More$/, ''),
+        tags: cats, hintCats: cats.some(c => /child|kid|famil|baby|toddler/.test(c)) ? ['kids'] : [],
+        free: true,
+      });
+    }
+    await sleep(300);
+  }
+  return out;
+}
+
+export const EVENT_ADAPTERS = { assabet, 'boston-foodtrucks': bostonFoodTrucks, sidearm, 'mass-audubon': massAudubon, somerville, cambridge, mfa, ica, mos, civicplus,  ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
 
 /* ---------------- Editorial headlines (title + link only) ---------------- */
 

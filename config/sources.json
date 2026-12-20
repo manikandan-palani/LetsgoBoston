@@ -25,10 +25,91 @@
       "borough": "Boston"
     },
     {
+      "id": "framingham-library",
+      "name": "Framingham Public Library",
+      "type": "assabet",
+      "url": "https://framinghamlibrary.assabetinteractive.com",
+      "venue": "Framingham Public Library",
+      "address": "49 Lexington St, Framingham, MA 01702",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "waltham-library",
+      "name": "Waltham Public Library",
+      "type": "assabet",
+      "url": "https://waltham.assabetinteractive.com",
+      "venue": "Waltham Public Library",
+      "address": "735 Main St, Waltham, MA 02451",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "medford-library",
+      "name": "Medford Public Library",
+      "type": "assabet",
+      "url": "https://medfordlibrary.assabetinteractive.com",
+      "venue": "Medford Public Library",
+      "address": "200 Boston Ave, Medford, MA 02155",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "malden-library",
+      "name": "Malden Public Library",
+      "type": "assabet",
+      "url": "https://maldenpubliclibrary.assabetinteractive.com",
+      "venue": "Malden Public Library",
+      "address": "36 Salem St, Malden, MA 02148",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "newton-library",
+      "name": "Newton Free Library",
+      "type": "ics",
+      "url": "https://newtonfreelibrary.libcal.com/ical_subscribe.php?src=p&cid=3836",
+      "venue": "Newton Free Library",
+      "address": "330 Homer St, Newton, MA 02459",
+      "borough": "MetroWest & Lowell",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "worcester-library",
+      "name": "Worcester Public Library",
+      "type": "ics",
+      "url": "https://mywpl.libnet.info/feeds?data=eyJmZWVkVHlwZSI6ImljYWwiLCJmaWx0ZXJzIjp7ImxvY2F0aW9uIjpbImFsbCJdLCJhZ2VzIjpbImFsbCJdLCJ0eXBlcyI6WyJhbGwiXSwidGFncyI6W10sInRlcm0iOiIiLCJkYXlzIjozMH19",
+      "venue": "Worcester Public Library",
+      "address": "3 Salem Square, Worcester, MA 01608",
+      "borough": "Worcester area",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
+      "id": "andover-library",
+      "name": "Memorial Hall Library (Andover)",
+      "type": "ics",
+      "url": "https://mhl.libnet.info/feeds?data=eyJmZWVkVHlwZSI6ImljYWwiLCJmaWx0ZXJzIjp7ImxvY2F0aW9uIjpbImFsbCJdLCJhZ2VzIjpbImFsbCJdLCJ0eXBlcyI6WyJhbGwiXSwidGFncyI6W10sInRlcm0iOiIiLCJkYXlzIjozMH19",
+      "venue": "Memorial Hall Library",
+      "address": "2 N Main St, Andover, MA 01810",
+      "borough": "North Shore",
+      "defaultCategory": "learn",
+      "free": true
+    },
+    {
       "id": "boston-gov",
       "name": "City of Boston",
       "type": "boston-gov",
       "borough": "Boston"
+    },
+    {
+      "id": "boston-foodtrucks",
+      "name": "City of Boston food truck schedule",
+      "type": "boston-foodtrucks",
+      "resource": "f56ce26c-d020-495a-9c6a-3f3ad41b5425",
+      "borough": "Boston",
+      "defaultCategory": "food"
     },
     {
       "id": "greenway",
@@ -334,6 +415,1745 @@
       "name": "Universal Hub",
       "type": "news",
       "url": "https://www.universalhub.com/rss.xml"
+    },
+    {
+      "id": "tufts-athletics",
+      "name": "Tufts Athletics",
+      "type": "sidearm",
+      "url": "https://gotuftsjumbos.com",
+      "school": "Tufts University",
+      "short": "Tufts",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "mit-athletics",
+      "name": "MIT Athletics",
+      "type": "sidearm",
+      "url": "https://mitathletics.com",
+      "school": "Massachusetts Institute of Technology",
+      "short": "MIT",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "bryant-athletics",
+      "name": "Bryant Athletics",
+      "type": "sidearm",
+      "url": "https://bryantbulldogs.com",
+      "school": "Bryant University",
+      "short": "Bryant",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "merrimack-athletics",
+      "name": "Merrimack Athletics",
+      "type": "sidearm",
+      "url": "https://merrimackathletics.com",
+      "school": "Merrimack College",
+      "short": "Merrimack",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "stonehill-athletics",
+      "name": "Stonehill Athletics",
+      "type": "sidearm",
+      "url": "https://stonehillskyhawks.com",
+      "school": "Stonehill College",
+      "short": "Stonehill",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "bentley-athletics",
+      "name": "Bentley Athletics",
+      "type": "sidearm",
+      "url": "https://bentleyfalcons.com",
+      "school": "Bentley University",
+      "short": "Bentley",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "brandeis-athletics",
+      "name": "Brandeis Athletics",
+      "type": "sidearm",
+      "url": "https://brandeisjudges.com",
+      "school": "Brandeis University",
+      "short": "Brandeis",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "umb-athletics",
+      "name": "UMass Boston Athletics",
+      "type": "sidearm",
+      "url": "https://beaconsathletics.com",
+      "school": "UMass Boston",
+      "short": "UMass Boston",
+      "defaultCategory": "sports"
+    },
+    {
+      "id": "east-providence-library",
+      "name": "East Providence Public Library",
+      "type": "ics",
+      "url": "https://eplib.libcal.com/ical_subscribe.php?src=p&cid=20146",
+      "address": "East Providence, RI",
+      "venue": "East Providence Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "jesse-m-smith-library",
+      "name": "Jesse M. Smith Memorial Library",
+      "type": "ics",
+      "url": "https://oslri.libcal.com/ical_subscribe.php?src=p&cid=20965",
+      "address": "Harrisville (Burrillville), RI",
+      "venue": "Jesse M. Smith Memorial Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "north-providence-library",
+      "name": "North Providence Union Free Library",
+      "type": "ics",
+      "url": "https://nprovlib.libcal.com/ical_subscribe.php?src=p&cid=18490",
+      "address": "North Providence, RI",
+      "venue": "North Providence Union Free Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "middletown-ri-library",
+      "name": "Middletown Public Library",
+      "type": "ics",
+      "url": "https://middletownpubliclibraryri.libcal.com/ical_subscribe.php?src=p&cid=21302",
+      "address": "Middletown, RI",
+      "venue": "Middletown Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "west-warwick-library",
+      "name": "West Warwick Public Library",
+      "type": "ics",
+      "url": "https://wwpl.libcal.com/ical_subscribe.php?src=p&cid=18438",
+      "address": "West Warwick, RI",
+      "venue": "West Warwick Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "jamestown-philomenian-library",
+      "name": "Jamestown Philomenian Library",
+      "type": "ics",
+      "url": "https://jplri.libcal.com/ical_subscribe.php?src=p&cid=22653",
+      "address": "Jamestown, RI",
+      "venue": "Jamestown Philomenian Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "newport-public-library",
+      "name": "Newport Public Library",
+      "type": "ics",
+      "url": "https://newportlibraryri.libcal.com/ical_subscribe.php?src=p&cid=9165",
+      "address": "Newport, RI",
+      "venue": "Newport Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "barrington-public-library",
+      "name": "Barrington Public Library",
+      "type": "ics",
+      "url": "https://barringtonlibrary.libcal.com/ical_subscribe.php?src=p&cid=15535",
+      "address": "Barrington, RI",
+      "venue": "Barrington Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "rogers-free-library",
+      "name": "Rogers Free Library",
+      "type": "ics",
+      "url": "https://rogersfreelibrary.libcal.com/ical_subscribe.php?src=p&cid=19921",
+      "address": "Bristol, RI",
+      "venue": "Rogers Free Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "cumberland-public-library",
+      "name": "Cumberland Public Library",
+      "type": "ics",
+      "url": "https://cumberlandlibrary.libcal.com/ical_subscribe.php?src=p&cid=19629",
+      "address": "Cumberland, RI",
+      "venue": "Cumberland Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "pawtucket-public-library",
+      "name": "Pawtucket Public Library",
+      "type": "ics",
+      "url": "https://pawtucketlibrary.libcal.com/ical_subscribe.php?src=p&cid=12088",
+      "address": "Pawtucket, RI",
+      "venue": "Pawtucket Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "glocester-libraries",
+      "name": "Glocester Libraries (Harmony & Glocester Manton)",
+      "type": "ics",
+      "url": "https://glocesterlibraries.libcal.com/ical_subscribe.php?src=p&cid=20993",
+      "address": "Glocester, RI",
+      "venue": "Glocester Libraries (Harmony & Glocester Manton)",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "coventry-library-greene",
+      "name": "Coventry Public Library (Greene branch)",
+      "type": "ics",
+      "url": "https://coventrylibrary.libcal.com/ical_subscribe.php?src=p&cid=19429",
+      "address": "Coventry, RI",
+      "venue": "Coventry Public Library (Greene branch)",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "george-hail-free-library",
+      "name": "George Hail Free Library",
+      "type": "ics",
+      "url": "https://oslri.libcal.com/ical_subscribe.php?src=p&cid=18190",
+      "address": "Warren, RI",
+      "venue": "George Hail Free Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "community-libraries-providence",
+      "name": "Community Libraries of Providence",
+      "type": "tribe",
+      "url": "https://clpvd.org",
+      "address": "Providence, RI",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries medium"
+    },
+    {
+      "id": "island-free-library",
+      "name": "Island Free Library",
+      "type": "tribe",
+      "url": "https://islandfreelibrary.org",
+      "address": "New Shoreham (Block Island), RI",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries medium"
+    },
+    {
+      "id": "brownell-library",
+      "name": "Brownell Library",
+      "type": "tribe",
+      "url": "https://brownell-libraryri.org",
+      "address": "Little Compton, RI",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries medium"
+    },
+    {
+      "id": "thomas-crane-library",
+      "name": "Thomas Crane Public Library",
+      "type": "assabet",
+      "url": "https://thomascranelibrary.assabetinteractive.com",
+      "address": "Quincy, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "watertown-free-library",
+      "name": "Watertown Free Public Library",
+      "type": "assabet",
+      "url": "https://watertownlib.assabetinteractive.com",
+      "address": "Watertown, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "bigelow-free-library",
+      "name": "Bigelow Free Public Library",
+      "type": "assabet",
+      "url": "https://bigelowlibrary.assabetinteractive.com",
+      "address": "Clinton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "ashland-public-library",
+      "name": "Ashland Public Library",
+      "type": "assabet",
+      "url": "https://ashlandmass.assabetinteractive.com",
+      "address": "Ashland, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "lane-memorial-library",
+      "name": "Lane Memorial Library",
+      "type": "assabet",
+      "url": "https://hampton.assabetinteractive.com",
+      "address": "Hampton, NH",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "hampstead-public-library",
+      "name": "Hampstead Public Library",
+      "type": "assabet",
+      "url": "https://hampsteadlibrary.assabetinteractive.com",
+      "address": "Hampstead, NH",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "bedford-nh-library",
+      "name": "Bedford Public Library (NH)",
+      "type": "assabet",
+      "url": "https://bedfordnhlibrary.assabetinteractive.com",
+      "address": "Bedford, NH",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "amherst-town-library",
+      "name": "Amherst Town Library",
+      "type": "assabet",
+      "url": "https://amherstlibrary.assabetinteractive.com",
+      "address": "Amherst, NH",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "goodnow-library",
+      "name": "Goodnow Library",
+      "type": "assabet",
+      "url": "https://goodnowlibrary.assabetinteractive.com",
+      "address": "Sudbury, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "cary-memorial-library",
+      "name": "Cary Memorial Library",
+      "type": "assabet",
+      "url": "https://carylibrary.assabetinteractive.com",
+      "address": "Lexington, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "acton-memorial-library",
+      "name": "Acton Memorial Library",
+      "type": "assabet",
+      "url": "https://actonmemoriallibrary.assabetinteractive.com",
+      "address": "Acton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "woburn-public-library",
+      "name": "Woburn Public Library",
+      "type": "assabet",
+      "url": "https://woburnpubliclibrary.assabetinteractive.com",
+      "address": "Woburn, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "needham-free-library",
+      "name": "Needham Free Public Library",
+      "type": "assabet",
+      "url": "https://needhamma.assabetinteractive.com",
+      "address": "Needham, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "sharon-public-library",
+      "name": "Sharon Public Library",
+      "type": "assabet",
+      "url": "https://sharonpubliclibrary.assabetinteractive.com",
+      "address": "Sharon, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "canton-public-library",
+      "name": "Canton Public Library",
+      "type": "assabet",
+      "url": "https://canton.assabetinteractive.com",
+      "address": "Canton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "shrewsbury-public-library",
+      "name": "Shrewsbury Public Library",
+      "type": "assabet",
+      "url": "https://shrewsburyma.assabetinteractive.com",
+      "address": "Shrewsbury, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "westborough-public-library",
+      "name": "Westborough Public Library",
+      "type": "assabet",
+      "url": "https://westborough.assabetinteractive.com",
+      "address": "Westborough, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "brockton-public-library",
+      "name": "Brockton Public Library",
+      "type": "civicplus",
+      "url": "https://www.brocktonpubliclibrary.org",
+      "address": "Brockton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "city-of-brockton-events",
+      "name": "City of Brockton events",
+      "type": "tribe",
+      "url": "https://brockton.ma.us",
+      "address": "Brockton, MA",
+      "defaultCategory": "community",
+      "free": true,
+      "_found": "libraries medium"
+    },
+    {
+      "id": "gladys-kelly-library",
+      "name": "Gladys E. Kelly Public Library",
+      "type": "assabet",
+      "url": "https://gladyskellylibrary.assabetinteractive.com",
+      "address": "Webster, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "pollard-memorial-library",
+      "name": "Pollard Memorial Library",
+      "type": "assabet",
+      "url": "https://pollardml.assabetinteractive.com",
+      "address": "Lowell, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "haverhill-public-library",
+      "name": "Haverhill Public Library",
+      "type": "assabet",
+      "url": "https://haverhillpl.assabetinteractive.com",
+      "address": "Haverhill, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "billerica-public-library",
+      "name": "Billerica Public Library",
+      "type": "assabet",
+      "url": "https://billericalibrary.assabetinteractive.com",
+      "address": "Billerica, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "falmouth-public-library",
+      "name": "Falmouth Public Library",
+      "type": "assabet",
+      "url": "https://falmouthpubliclibrary.assabetinteractive.com",
+      "address": "Falmouth, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "duxbury-free-library",
+      "name": "Duxbury Free Library",
+      "type": "assabet",
+      "url": "https://duxbury.assabetinteractive.com",
+      "address": "Duxbury, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "ventress-memorial-library",
+      "name": "Ventress Memorial Library",
+      "type": "assabet",
+      "url": "https://ventresslibrary.assabetinteractive.com",
+      "address": "Marshfield, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "weymouth-public-library",
+      "name": "Weymouth Public Libraries",
+      "type": "assabet",
+      "url": "https://weymouth.assabetinteractive.com",
+      "address": "Weymouth, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "morrill-memorial-library",
+      "name": "Morrill Memorial Library",
+      "type": "assabet",
+      "url": "https://norwoodlibrary.assabetinteractive.com",
+      "address": "Norwood, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "boyden-library",
+      "name": "Boyden Library",
+      "type": "assabet",
+      "url": "https://boydenlibrary.assabetinteractive.com",
+      "address": "Foxborough, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "hingham-public-library",
+      "name": "Hingham Public Library",
+      "type": "civicplus",
+      "url": "https://hinghamlibrary.org",
+      "address": "Hingham, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "town-of-hingham",
+      "name": "Town of Hingham calendar",
+      "type": "civicplus",
+      "url": "https://hingham-ma.gov",
+      "address": "Hingham, MA",
+      "defaultCategory": "community",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "town-of-franklin",
+      "name": "Town of Franklin calendar",
+      "type": "civicplus",
+      "url": "https://franklinma.gov",
+      "address": "Franklin, MA",
+      "defaultCategory": "community",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "hopkinton-public-library",
+      "name": "Hopkinton Public Library",
+      "type": "assabet",
+      "url": "https://hopkintonlibrary.assabetinteractive.com",
+      "address": "Hopkinton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "randall-library",
+      "name": "Randall Library",
+      "type": "assabet",
+      "url": "https://randall-library.assabetinteractive.com",
+      "address": "Stow, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "southborough-library",
+      "name": "Southborough Public Library",
+      "type": "assabet",
+      "url": "https://southboroughlib.assabetinteractive.com",
+      "address": "Southborough, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "maynard-public-library",
+      "name": "Maynard Public Library",
+      "type": "assabet",
+      "url": "https://maynardpubliclibrary.assabetinteractive.com",
+      "address": "Maynard, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "millbury-public-library",
+      "name": "Millbury Public Library",
+      "type": "assabet",
+      "url": "https://millburylibrary.assabetinteractive.com",
+      "address": "Millbury, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "sutton-public-library",
+      "name": "Sutton Public Library",
+      "type": "assabet",
+      "url": "https://suttonpubliclibrary.assabetinteractive.com",
+      "address": "Sutton, MA",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries medium"
+    },
+    {
+      "id": "cranston-public-library",
+      "name": "Cranston Public Library",
+      "type": "ics",
+      "url": "https://events.cranstonlibrary.org/ical_subscribe.php?src=p&cid=15394",
+      "address": "Cranston, RI",
+      "venue": "Cranston Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "manchester-city-library",
+      "name": "Manchester City Library",
+      "type": "ics",
+      "url": "https://manchester-lib-nh.libcal.com/ical_subscribe.php?src=p&cid=20941",
+      "address": "405 Pine St, Manchester, NH",
+      "venue": "Manchester City Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "greenville-public-library",
+      "name": "Greenville Public Library",
+      "type": "ics",
+      "url": "https://oslri.libcal.com/ical_subscribe.php?src=p&cid=20916",
+      "address": "Smithfield, RI",
+      "venue": "Greenville Public Library",
+      "defaultCategory": "learn",
+      "free": true,
+      "_found": "libraries high"
+    },
+    {
+      "id": "sidearm-babson",
+      "name": "Babson College Athletics",
+      "type": "sidearm",
+      "url": "https://babsonathletics.com",
+      "school": "Babson College",
+      "short": "Babson",
+      "address": "Wellesley, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-emerson",
+      "name": "Emerson College Athletics",
+      "type": "sidearm",
+      "url": "https://emersonlions.com",
+      "school": "Emerson College",
+      "short": "Emerson",
+      "address": "Boston, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-wellesley",
+      "name": "Wellesley College Athletics",
+      "type": "sidearm",
+      "url": "https://www.wellesleyblue.com",
+      "school": "Wellesley College",
+      "short": "Wellesley",
+      "address": "Wellesley, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-snhu",
+      "name": "Southern New Hampshire University Athletics",
+      "type": "sidearm",
+      "url": "https://www.snhupenmen.com",
+      "school": "Southern New Hampshire University",
+      "short": "SNHU",
+      "address": "Manchester, NH",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-clark",
+      "name": "Clark University Athletics",
+      "type": "sidearm",
+      "url": "https://www.clarkathletics.com",
+      "school": "Clark University",
+      "short": "Clark",
+      "address": "Worcester, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-wpi",
+      "name": "Worcester Polytechnic Institute Athletics",
+      "type": "sidearm",
+      "url": "https://athletics.wpi.edu",
+      "school": "Worcester Polytechnic Institute",
+      "short": "WPI",
+      "address": "Worcester, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-assumption",
+      "name": "Assumption University Athletics",
+      "type": "sidearm",
+      "url": "https://assumptiongreyhounds.com",
+      "school": "Assumption University",
+      "short": "Assumption",
+      "address": "Worcester, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-saint-anselm",
+      "name": "Saint Anselm College Athletics",
+      "type": "sidearm",
+      "url": "https://saintanselmhawks.com",
+      "school": "Saint Anselm College",
+      "short": "Saint Anselm",
+      "address": "Manchester, NH",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-umass-dartmouth",
+      "name": "UMass Dartmouth Athletics",
+      "type": "sidearm",
+      "url": "https://corsairathletics.com",
+      "school": "UMass Dartmouth",
+      "short": "UMass Dartmouth",
+      "address": "Dartmouth, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-roger-williams",
+      "name": "Roger Williams University Athletics",
+      "type": "sidearm",
+      "url": "https://rwuhawks.com",
+      "school": "Roger Williams University",
+      "short": "Roger Williams",
+      "address": "Bristol, RI",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-wheaton",
+      "name": "Wheaton College (MA) Athletics",
+      "type": "sidearm",
+      "url": "https://wheatoncollegelyons.com",
+      "school": "Wheaton College (MA)",
+      "short": "Wheaton",
+      "address": "Norton, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-salve-regina",
+      "name": "Salve Regina University Athletics",
+      "type": "sidearm",
+      "url": "https://salveathletics.com",
+      "school": "Salve Regina University",
+      "short": "Salve Regina",
+      "address": "Newport, RI",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-ric",
+      "name": "Rhode Island College Athletics",
+      "type": "sidearm",
+      "url": "https://goanchormen.com",
+      "school": "Rhode Island College",
+      "short": "Rhode Island College",
+      "address": "Providence, RI",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-nichols",
+      "name": "Nichols College Athletics",
+      "type": "sidearm",
+      "url": "https://www.nicholsathletics.com",
+      "school": "Nichols College",
+      "short": "Nichols",
+      "address": "Dudley, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-dean",
+      "name": "Dean College Athletics",
+      "type": "sidearm",
+      "url": "https://www.deanbulldogs.com",
+      "school": "Dean College",
+      "short": "Dean",
+      "address": "Franklin, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "sidearm-gordon",
+      "name": "Gordon College Athletics",
+      "type": "sidearm",
+      "url": "https://athletics.gordon.edu",
+      "school": "Gordon College",
+      "short": "Gordon",
+      "address": "Wenham, MA",
+      "defaultCategory": "sports",
+      "_found": "colleges high"
+    },
+    {
+      "id": "bentley-localist",
+      "name": "Bentley University Events",
+      "type": "localist",
+      "url": "https://events.bentley.edu",
+      "address": "Waltham, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "bc-localist",
+      "name": "Boston College Events",
+      "type": "localist",
+      "url": "https://events.bc.edu",
+      "address": "Chestnut Hill, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "suffolk-localist",
+      "name": "Suffolk University Events",
+      "type": "localist",
+      "url": "https://events.suffolk.edu",
+      "address": "Boston, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "bryant-localist",
+      "name": "Bryant University Events",
+      "type": "localist",
+      "url": "https://events.bryant.edu",
+      "address": "Smithfield, RI",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "salve-localist",
+      "name": "Salve Regina University Events",
+      "type": "localist",
+      "url": "https://events.salve.edu",
+      "address": "Newport, RI",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "clark-tribe",
+      "name": "Clark University Events",
+      "type": "tribe",
+      "url": "https://www.clarku.edu",
+      "address": "Worcester, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "assumption-tribe",
+      "name": "Assumption University Events",
+      "type": "tribe",
+      "url": "https://www.assumption.edu",
+      "address": "Worcester, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "worcester-state-tribe",
+      "name": "Worcester State University Events",
+      "type": "tribe",
+      "url": "https://www.worcester.edu",
+      "address": "Worcester, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "merrimack-tribe",
+      "name": "Merrimack College Calendar",
+      "type": "tribe",
+      "url": "https://www.merrimack.edu",
+      "address": "North Andover, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "mccnh-tribe",
+      "name": "Manchester Community College Events",
+      "type": "tribe",
+      "url": "https://mccnh.edu",
+      "address": "Manchester, NH",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "necc-tribe",
+      "name": "Northern Essex Community College Events",
+      "type": "tribe",
+      "url": "https://necc.edu",
+      "address": "Haverhill, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "emerson-today-tribe",
+      "name": "Emerson College Today Events (incl. ArtsEmerson, Emerson Stage)",
+      "type": "tribe",
+      "url": "https://today.emerson.edu",
+      "address": "Boston, MA",
+      "defaultCategory": "theater",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "massasoit-tribe",
+      "name": "Massasoit Community College Events",
+      "type": "tribe",
+      "url": "https://massasoit.edu",
+      "address": "Brockton, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "rivier-tribe",
+      "name": "Rivier University Events",
+      "type": "tribe",
+      "url": "https://www.rivier.edu",
+      "address": "Nashua, NH",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "greatbay-tribe",
+      "name": "Great Bay Community College Events",
+      "type": "tribe",
+      "url": "https://www.greatbay.edu",
+      "address": "Portsmouth, NH",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges high"
+    },
+    {
+      "id": "25live-pc-college_events_all_events",
+      "name": "Providence College Events",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/pc-college_events_all_events.ics",
+      "address": "Providence, RI",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "25live-community-events-6",
+      "name": "Roger Williams University Community Events",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/community-events-6.ics",
+      "address": "Bristol, RI",
+      "defaultCategory": "community",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "25live-featured-events-10",
+      "name": "Roger Williams University Featured Events",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/featured-events-10.ics",
+      "address": "Bristol, RI",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "25live-music-arts",
+      "name": "Gordon College Music & Arts Calendar",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/music-arts.ics",
+      "address": "Wenham, MA",
+      "defaultCategory": "music",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "25live-umb-featured-events",
+      "name": "UMass Boston Featured Events",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/umb-featured-events.ics",
+      "address": "Boston, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "25live-wit-main-events-calendar",
+      "name": "Wentworth Institute of Technology Main Events Calendar",
+      "type": "ics",
+      "url": "https://25livepub.collegenet.com/calendars/wit-main-events-calendar.ics",
+      "address": "Boston, MA",
+      "defaultCategory": "learn",
+      "campus": true,
+      "_found": "colleges medium"
+    },
+    {
+      "id": "hanover-theatre",
+      "name": "The Hanover Theatre",
+      "type": "tribe",
+      "url": "https://www.thehanovertheatre.org",
+      "address": "2 Southbridge St, Worcester, MA",
+      "defaultCategory": "theater",
+      "_found": "venues high"
+    },
+    {
+      "id": "ecotarium",
+      "name": "EcoTarium",
+      "type": "tribe",
+      "url": "https://www.ecotarium.org",
+      "address": "222 Harrington Way, Worcester, MA",
+      "defaultCategory": "kids",
+      "_found": "venues high"
+    },
+    {
+      "id": "worcester-art-museum",
+      "name": "Worcester Art Museum",
+      "type": "tribe",
+      "url": "https://www.worcesterart.org",
+      "address": "55 Salisbury St, Worcester, MA",
+      "defaultCategory": "art",
+      "_found": "venues high"
+    },
+    {
+      "id": "paul-revere-house",
+      "name": "Paul Revere House",
+      "type": "tribe",
+      "url": "https://www.paulreverehouse.org",
+      "address": "19 North Square, Boston, MA",
+      "defaultCategory": "learn",
+      "_found": "venues high"
+    },
+    {
+      "id": "salem-400",
+      "name": "Salem 400+",
+      "type": "tribe",
+      "url": "https://www.salem400.org",
+      "address": "Salem, MA",
+      "defaultCategory": "community",
+      "_found": "venues medium"
+    },
+    {
+      "id": "emerson-theatres",
+      "name": "Emerson Colonial / Cutler Majestic / Paramount Theatres",
+      "type": "tribe",
+      "url": "https://emersontheatres.org",
+      "address": "Boston, MA",
+      "defaultCategory": "theater",
+      "_found": "venues medium"
+    },
+    {
+      "id": "roger-williams-park-zoo",
+      "name": "Roger Williams Park Zoo",
+      "type": "tribe",
+      "url": "https://www.rwpzoo.org",
+      "address": "1000 Elmwood Ave, Providence, RI",
+      "defaultCategory": "kids",
+      "_found": "venues medium"
+    },
+    {
+      "id": "pvdfest",
+      "name": "PVDFest",
+      "type": "tribe",
+      "url": "https://pvdfest.com",
+      "address": "Providence, RI",
+      "defaultCategory": "community",
+      "_found": "venues medium"
+    },
+    {
+      "id": "worcester-county-poetry",
+      "name": "Worcester County Poetry Association",
+      "type": "tribe",
+      "url": "https://worcestercountypoetry.org",
+      "address": "Worcester, MA",
+      "defaultCategory": "learn",
+      "_found": "venues medium"
+    },
+    {
+      "id": "revolutionary-valley",
+      "name": "Revolutionary Valley (Lowell area heritage events)",
+      "type": "tribe",
+      "url": "https://revolutionaryvalley.org",
+      "address": "Lowell, MA",
+      "defaultCategory": "community",
+      "_found": "venues medium"
+    },
+    {
+      "id": "museums-on-the-green",
+      "name": "Museums on the Green (Falmouth Historical Society)",
+      "type": "tribe",
+      "url": "https://museumsonthegreen.org",
+      "address": "55-65 Palmer Ave, Falmouth, MA",
+      "defaultCategory": "learn",
+      "_found": "venues medium"
+    },
+    {
+      "id": "portsmouth-historical-society",
+      "name": "Portsmouth Historical Society / Discover Portsmouth",
+      "type": "tribe",
+      "url": "https://portsmouthhistory.org",
+      "address": "10 Middle St, Portsmouth, NH",
+      "defaultCategory": "learn",
+      "_found": "venues medium"
+    },
+    {
+      "id": "harpoon-brewery",
+      "name": "Harpoon Brewery & Beer Hall",
+      "type": "tribe",
+      "url": "https://harpoonbrewery.com",
+      "address": "306 Northern Ave, Boston, MA",
+      "defaultCategory": "food",
+      "_found": "venues medium"
+    },
+    {
+      "id": "comedy-studio",
+      "name": "The Comedy Studio",
+      "type": "tribe",
+      "url": "https://www.thecomedystudio.com",
+      "address": "5 John F Kennedy St, Cambridge, MA",
+      "defaultCategory": "comedy",
+      "_found": "venues medium"
+    },
+    {
+      "id": "lincoln-conservation",
+      "name": "Lincoln Conservation (Rural Land Foundation/Lincoln Land Conservation Trust)",
+      "type": "tribe",
+      "url": "https://lincolnconservation.org",
+      "address": "Lincoln, MA",
+      "defaultCategory": "outdoors",
+      "_found": "venues medium"
+    },
+    {
+      "id": "newton-conservators",
+      "name": "Newton Conservators",
+      "type": "tribe",
+      "url": "https://newtonconservators.org",
+      "address": "Newton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "venues medium"
+    },
+    {
+      "id": "acton-trails",
+      "name": "Acton Trails (Land Stewardship)",
+      "type": "tribe",
+      "url": "https://trails.actonma.gov",
+      "address": "Acton, MA",
+      "defaultCategory": "outdoors",
+      "_found": "venues medium"
+    },
+    {
+      "id": "walden-woods-project",
+      "name": "Walden Woods Project",
+      "type": "tribe",
+      "url": "https://www.walden.org",
+      "address": "44 Baker Farm Rd, Lincoln, MA",
+      "defaultCategory": "learn",
+      "_found": "venues medium"
+    },
+    {
+      "id": "essex-county-land-trust-essex",
+      "name": "Essex Land Trust (Essex County Greenbelt area)",
+      "type": "tribe",
+      "url": "https://essexlandtrust.org",
+      "address": "Essex, MA",
+      "defaultCategory": "outdoors",
+      "_found": "venues medium"
+    },
+    {
+      "id": "nsrwa",
+      "name": "North and South Rivers Watershed Association",
+      "type": "tribe",
+      "url": "https://www.nsrwa.org",
+      "address": "Norwell, MA",
+      "defaultCategory": "outdoors",
+      "_found": "venues high"
+    },
+    {
+      "id": "westerly-land-trust",
+      "name": "Westerly Land Trust",
+      "type": "tribe",
+      "url": "https://westerlylandtrust.org",
+      "address": "Westerly, RI",
+      "defaultCategory": "outdoors",
+      "_found": "venues medium"
+    },
+    {
+      "id": "selt-nh",
+      "name": "Southeast Land Trust of New Hampshire",
+      "type": "tribe",
+      "url": "https://seltnh.org",
+      "address": "Exeter, NH",
+      "defaultCategory": "outdoors",
+      "_found": "venues high"
+    },
+    {
+      "id": "concord-museum",
+      "name": "Concord Museum",
+      "type": "tribe",
+      "url": "https://concordmuseum.org",
+      "address": "53 Cambridge Turnpike, Concord, MA",
+      "defaultCategory": "learn",
+      "_found": "venues high"
+    },
+    {
+      "id": "sailing-museum-newport",
+      "name": "The Sailing Museum",
+      "type": "tribe",
+      "url": "https://thesailingmuseum.org",
+      "address": "365 Thames St, Newport, RI",
+      "defaultCategory": "learn",
+      "_found": "venues medium"
+    },
+    {
+      "id": "newport-restoration-foundation",
+      "name": "Newport Restoration Foundation",
+      "type": "tribe",
+      "url": "https://www.newportrestoration.org",
+      "address": "Newport, RI",
+      "defaultCategory": "learn",
+      "_found": "venues high"
+    },
+    {
+      "id": "marblehead-town-events",
+      "name": "Town of Marblehead events",
+      "type": "tribe",
+      "url": "https://marbleheadma.gov",
+      "address": "Marblehead, MA",
+      "defaultCategory": "community",
+      "_found": "venues medium"
+    },
+    {
+      "id": "city-of-framingham-calendar",
+      "name": "City of Framingham Calendar",
+      "type": "civicplus",
+      "url": "https://www.framinghamma.gov",
+      "address": "Framingham, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "city-of-lowell-calendar",
+      "name": "City of Lowell Calendar",
+      "type": "civicplus",
+      "url": "https://www.lowellma.gov",
+      "address": "Lowell, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-brookline-calendar",
+      "name": "Town of Brookline Calendar",
+      "type": "civicplus",
+      "url": "https://www.brooklinema.gov",
+      "address": "Brookline, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-wellesley-calendar",
+      "name": "Town of Wellesley Calendar",
+      "type": "civicplus",
+      "url": "https://www.wellesleyma.gov",
+      "address": "Wellesley, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-weymouth-calendar",
+      "name": "Town of Weymouth Calendar",
+      "type": "civicplus",
+      "url": "https://www.weymouth.ma.us",
+      "address": "Weymouth, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-falmouth-calendar",
+      "name": "Town of Falmouth Calendar",
+      "type": "civicplus",
+      "url": "https://www.falmouthma.gov",
+      "address": "Falmouth, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "city-of-attleboro-calendar",
+      "name": "City of Attleboro Calendar",
+      "type": "civicplus",
+      "url": "https://www.cityofattleboro.us",
+      "address": "Attleboro, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-westford-calendar",
+      "name": "Town of Westford Calendar",
+      "type": "civicplus",
+      "url": "https://westfordma.gov",
+      "address": "Westford, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-andover-calendar",
+      "name": "Town of Andover Calendar",
+      "type": "civicplus",
+      "url": "https://www.andoverma.gov",
+      "address": "Andover, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-tyngsborough-calendar",
+      "name": "Town of Tyngsborough Calendar",
+      "type": "civicplus",
+      "url": "https://tyngsboroughma.gov",
+      "address": "Tyngsborough, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-bedford-ma-calendar",
+      "name": "Town of Bedford MA Calendar",
+      "type": "civicplus",
+      "url": "https://bedfordma.gov",
+      "address": "Bedford, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-needham-calendar",
+      "name": "Town of Needham Calendar",
+      "type": "civicplus",
+      "url": "https://www.needhamma.gov",
+      "address": "Needham, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-eastham-calendar",
+      "name": "Town of Eastham Calendar",
+      "type": "civicplus",
+      "url": "https://eastham-ma.gov",
+      "address": "Eastham, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-boxborough-calendar",
+      "name": "Town of Boxborough Calendar",
+      "type": "civicplus",
+      "url": "https://boxborough-ma.gov",
+      "address": "Boxborough, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-reading-calendar",
+      "name": "Town of Reading Calendar",
+      "type": "civicplus",
+      "url": "https://readingma.gov",
+      "address": "Reading, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-natick-calendar",
+      "name": "Town of Natick Calendar",
+      "type": "civicplus",
+      "url": "https://natickma.gov",
+      "address": "Natick, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-lunenburg-calendar",
+      "name": "Town of Lunenburg Calendar",
+      "type": "civicplus",
+      "url": "https://lunenburgma.gov",
+      "address": "Lunenburg, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-middletown-ri-calendar",
+      "name": "Town of Middletown RI Calendar",
+      "type": "civicplus",
+      "url": "https://www.middletownri.gov",
+      "address": "Middletown, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-narragansett-calendar",
+      "name": "Town of Narragansett Calendar",
+      "type": "civicplus",
+      "url": "https://narragansettri.gov",
+      "address": "Narragansett, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-portsmouth-ri-calendar",
+      "name": "Town of Portsmouth RI Calendar",
+      "type": "civicplus",
+      "url": "https://www.portsmouthri.gov",
+      "address": "Portsmouth, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-richmond-ri-calendar",
+      "name": "Town of Richmond RI Calendar",
+      "type": "civicplus",
+      "url": "https://www.richmondri.gov",
+      "address": "Richmond, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-south-kingstown-calendar",
+      "name": "Town of South Kingstown Calendar",
+      "type": "civicplus",
+      "url": "https://www.southkingstownri.gov",
+      "address": "South Kingstown, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-goffstown-calendar",
+      "name": "Town of Goffstown Calendar",
+      "type": "civicplus",
+      "url": "https://goffstownnh.gov",
+      "address": "Goffstown, NH",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "city-of-gloucester-calendar",
+      "name": "City of Gloucester Calendar",
+      "type": "civicplus",
+      "url": "https://www.gloucester-ma.gov",
+      "address": "Gloucester, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "city-of-fitchburg-calendar",
+      "name": "City of Fitchburg Calendar",
+      "type": "civicplus",
+      "url": "https://www.fitchburgma.gov",
+      "address": "Fitchburg, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-north-andover-calendar",
+      "name": "Town of North Andover Calendar",
+      "type": "civicplus",
+      "url": "https://www.northandoverma.gov",
+      "address": "North Andover, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-burlington-ma-calendar",
+      "name": "Town of Burlington MA Calendar",
+      "type": "civicplus",
+      "url": "https://www.burlington.org",
+      "address": "Burlington, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "city-of-watertown-calendar",
+      "name": "City of Watertown Calendar",
+      "type": "civicplus",
+      "url": "https://www.watertown-ma.gov",
+      "address": "Watertown, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-winchester-calendar",
+      "name": "Town of Winchester Calendar",
+      "type": "civicplus",
+      "url": "https://www.winchester.us",
+      "address": "Winchester, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-concord-ma-calendar",
+      "name": "Town of Concord MA Calendar",
+      "type": "civicplus",
+      "url": "https://concordma.gov",
+      "address": "Concord, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-holbrook-calendar",
+      "name": "Town of Holbrook Calendar",
+      "type": "civicplus",
+      "url": "https://holbrookma.gov",
+      "address": "Holbrook, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-chelmsford-calendar",
+      "name": "Town of Chelmsford Calendar",
+      "type": "civicplus",
+      "url": "https://chelmsfordma.gov",
+      "address": "Chelmsford, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-chatham-calendar",
+      "name": "Town of Chatham Calendar",
+      "type": "civicplus",
+      "url": "https://chatham-ma.gov",
+      "address": "Chatham, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-plymouth-calendar",
+      "name": "Town of Plymouth Calendar",
+      "type": "civicplus",
+      "url": "https://www.plymouth-ma.gov",
+      "address": "Plymouth, MA",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-dover-ma-calendar",
+      "name": "Town of Dover MA Calendar",
+      "type": "civicplus",
+      "url": "https://doverma.gov",
+      "address": "Dover, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "city-of-brockton-events-2",
+      "name": "City of Brockton Events",
+      "type": "tribe",
+      "url": "https://brockton.gov",
+      "address": "Brockton, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "sharon-pluralism-network-community-calendar",
+      "name": "Sharon Pluralism Network Community Calendar",
+      "type": "tribe",
+      "url": "https://sharonpluralism.org",
+      "address": "Sharon, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "blackstone-heritage-corridor-events",
+      "name": "Blackstone Heritage Corridor Events",
+      "type": "tribe",
+      "url": "https://blackstoneheritagecorridor.org",
+      "address": "Woonsocket, RI",
+      "defaultCategory": "outdoors",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-westerly-calendar",
+      "name": "Town of Westerly Calendar",
+      "type": "civicplus",
+      "url": "https://www.westerlyri.gov",
+      "address": "Westerly, RI",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-north-kingstown-calendar",
+      "name": "Town of North Kingstown Calendar",
+      "type": "civicplus",
+      "url": "https://northkingstownri.gov",
+      "address": "North Kingstown, RI",
+      "defaultCategory": "community",
+      "_found": "towns high"
+    },
+    {
+      "id": "town-of-new-shoreham-block-island-calendar",
+      "name": "Town of New Shoreham (Block Island) Calendar",
+      "type": "civicplus",
+      "url": "https://newshorehamri.gov",
+      "address": "New Shoreham, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-maynard-calendar",
+      "name": "Town of Maynard Calendar",
+      "type": "civicplus",
+      "url": "https://townofmaynard-ma.gov",
+      "address": "Maynard, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-acton-calendar",
+      "name": "Town of Acton Calendar",
+      "type": "civicplus",
+      "url": "https://actonma.gov",
+      "address": "Acton, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-salem-nh-calendar",
+      "name": "Town of Salem NH Calendar",
+      "type": "civicplus",
+      "url": "https://salemnh.gov",
+      "address": "Salem, NH",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "city-of-marlborough-calendar",
+      "name": "City of Marlborough Calendar",
+      "type": "civicplus",
+      "url": "https://marlborough-ma.gov",
+      "address": "Marlborough, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "the-acton-exchange-community-calendar",
+      "name": "The Acton Exchange Community Calendar",
+      "type": "tribe",
+      "url": "https://www.actonexchange.org",
+      "address": "Acton, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "town-of-barrington-ri-calendar",
+      "name": "Town of Barrington RI Calendar",
+      "type": "civicplus",
+      "url": "https://barrington.ri.gov",
+      "address": "Barrington, RI",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "south-kingstown-public-library-calendar",
+      "name": "South Kingstown Public Library Calendar",
+      "type": "civicplus",
+      "url": "https://skpl.org",
+      "address": "South Kingstown, RI",
+      "defaultCategory": "learn",
+      "_found": "towns medium"
+    },
+    {
+      "id": "downtown-boston-bid-events",
+      "name": "Downtown Boston BID Events",
+      "type": "tribe",
+      "url": "https://www.downtownboston.org",
+      "address": "Boston, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
+    },
+    {
+      "id": "tour-lexington-events",
+      "name": "Tour Lexington Events",
+      "type": "tribe",
+      "url": "https://www.tourlexington.us",
+      "address": "Lexington, MA",
+      "defaultCategory": "community",
+      "_found": "towns medium"
     }
   ]
 }
