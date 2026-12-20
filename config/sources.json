@@ -41,6 +41,45 @@
       "defaultCategory": "outdoors"
     },
     {
+      "id": "mfa",
+      "name": "Museum of Fine Arts, Boston",
+      "type": "mfa",
+      "borough": "Boston",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "ica",
+      "name": "ICA Boston",
+      "type": "ica",
+      "borough": "Boston",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "mos",
+      "name": "Museum of Science",
+      "type": "mos",
+      "borough": "Boston",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "mass-audubon",
+      "name": "Mass Audubon",
+      "type": "mass-audubon",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "cambridge",
+      "name": "City of Cambridge",
+      "type": "cambridge",
+      "borough": "Cambridge & Somerville"
+    },
+    {
+      "id": "somerville",
+      "name": "City of Somerville",
+      "type": "somerville",
+      "borough": "Cambridge & Somerville"
+    },
+    {
       "id": "ma250",
       "name": "Massachusetts 250",
       "type": "tribe",

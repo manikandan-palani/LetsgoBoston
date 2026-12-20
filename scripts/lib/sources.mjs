@@ -421,7 +421,198 @@ async function civicplus(src, ctx) {
   }).filter(Boolean);
 }
 
-export const EVENT_ADAPTERS = { civicplus,  ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
+/* ---------------- Museums, nature groups and city calendars with no feed (their own public listings) ---------------- */
+
+const strip = h => decode(String(h || '')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+const MON3 = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+const two = n => String(n).padStart(2, '0');
+/** "6:30pm", "11 AM", "5:45" (+ am/pm hint) -> "HH:MM" */
+function clock(t, hint = '') {
+  const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?\s*m?\.?/i);
+  if (!m) return null;
+  let h = +m[1] % 12; const ap = (m[3] || hint).toLowerCase();
+  if (ap === 'p') h += 12;
+  return `${two(h)}:${m[2] || '00'}`;
+}
+/** "Thursday, January 21, 2027" / "Sat, Dec 19" -> "YYYY-MM-DD" (year guessed when missing) */
+function dayOf(str) {
+  const m = String(str || '').match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?/);
+  if (!m) return null;
+  const mo = MON3[m[1].slice(0, 4).toLowerCase()] || MON3[m[1].slice(0, 3).toLowerCase()];
+  if (!mo) return null;
+  const today = nowNy().slice(0, 10);
+  let y = m[3] ? +m[3] : +today.slice(0, 4);
+  if (!m[3] && `${y}-${two(mo)}` < today.slice(0, 7) && +today.slice(5, 7) - mo > 2) y += 1;
+  return `${y}-${two(mo)}-${two(m[2])}`;
+}
+/** "6:00 pm–8:00 pm", "5:45 – 7:15 pm", "6:30-8:30pm" -> [start, end] */
+function timeRange(str) {
+  const parts = String(str || '').split(/\s*[–—-]\s*|\s+to\s+/i);
+  const hint = (String(str).match(/([ap])\.?m\.?\s*$/i) || [])[1] || '';
+  const a = clock(parts[0], /[ap]\.?m/i.test(parts[0]) ? '' : hint), b = parts[1] ? clock(parts[1], hint) : null;
+  return [a, b];
+}
+
+// Mass Audubon: sanctuary programs statewide, newest first, 9 per page.
+async function massAudubon(src, ctx) {
+  const until = addDays(nowNy().slice(0, 10), ctx.daysAhead);
+  const out = [];
+  for (let page = 1; page <= (src.maxPages || 30); page++) {
+    const html = await ctx.fetchText(`https://www.massaudubon.org/programs${page > 1 ? `?page=${page}` : ''}`);
+    const cards = html.split('<article class="event-card"').slice(1);
+    if (!cards.length) break;
+    let last = '';
+    for (const c of cards) {
+      const when = (c.match(/data-next_meeting="([^"]+)"/) || [])[1];
+      if (!when) continue;
+      last = when.slice(0, 10);
+      const href = (c.match(/href="(\/programs\/[^"]+)"/) || [])[1];
+      const place = (c.match(/event-card__content__place"([^>]*)>([\s\S]*?)<\/li>/) || []);
+      const lat = +((place[1] || '').match(/data-latitude="([-\d.]+)"/) || [])[1], lon = +((place[1] || '').match(/data-longitude="([-\d.]+)"/) || [])[1];
+      const time = strip((c.match(/event-card__content__date">([\s\S]*?)<\/li>/) || [])[1]);
+      const [, t1] = timeRange(time.replace(/^.*?\d{1,2}\s+(?=\d{1,2}(:\d\d)?\s*[-–])/, ''));
+      const ages = strip((c.match(/event-card__content__ages">([\s\S]*?)<\/div>/) || [])[1]);
+      const prices = [...c.matchAll(/class="price">\s*\$?([\d.]+|Free)/gi)].map(m => m[1]);
+      const nums = prices.map(Number).filter(n => !isNaN(n));
+      out.push({
+        title: strip((c.match(/event-card__content__title">([\s\S]*?)<\/h4>/) || [])[1]),
+        start: when.slice(0, 16).replace(' ', 'T'),
+        end: t1 ? `${when.slice(0, 10)}T${t1}` : null,
+        venue: strip(place[2]).replace(/,\s*$/, ''),
+        lat: lat || undefined, lon: lon || undefined,
+        url: href ? `https://www.massaudubon.org${href}` : 'https://www.massaudubon.org/programs',
+        desc: [ages, /waitlist/i.test(c) ? 'Waitlist only' : ''].filter(Boolean).join(' · '),
+        tags: ['Nature', ages],
+        hintCats: ['outdoors', /famil|child|kid|preschool/i.test(ages) ? 'kids' : null].filter(Boolean),
+        priceMin: prices.some(p => /free/i.test(p)) ? 0 : nums.length ? Math.min(...nums) : undefined,
+        priceMax: nums.length ? Math.max(...nums) : undefined,
+      });
+    }
+    if (last && last > until) break;
+    await sleep(400);
+  }
+  return out;
+}
+
+// City of Somerville: Drupal calendar list, 20 per page, in date order.
+async function somerville(src, ctx) {
+  const until = addDays(nowNy().slice(0, 10), ctx.daysAhead);
+  const out = [];
+  for (let page = 0; page < (src.maxPages || 15); page++) {
+    const html = await ctx.fetchText(`https://www.somervillema.gov/calendar${page ? `?page=${page}` : ''}`);
+    const rows = html.split('<div class="views-row">').slice(1);
+    if (!rows.length) break;
+    let last = '';
+    for (const r of rows) {
+      const a = r.match(/<a href="(\/events\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+      const times = [...r.matchAll(/<time\s+datetime="([^"]+)"/g)].map(m => toNyLocal(new Date(m[1])));
+      if (!a || !times.length) continue;
+      last = times[0].slice(0, 10);
+      const title = strip(a[2]);
+      if (CIVIC_NOISE.test(title) || TOWN_NOISE.test(title) || /^holiday\b|^(christmas|new year'?s) eve$|\bmeeting\b|\bhearing\b/i.test(title)) continue;
+      const desc = strip((r.match(/views-field-body">([\s\S]*?)<\/div><\/div>/) || [])[1]);
+      out.push({ title, start: times[0], end: times[1] && times[1] > times[0] ? times[1] : null, url: `https://www.somervillema.gov${a[1]}`, desc, venue: /council on aging/i.test(title) ? 'Somerville Council on Aging' : 'Somerville', address: 'Somerville, MA', free: /\bfree\b/i.test(desc) || undefined });
+    }
+    if (last && last > until) break;
+    await sleep(300);
+  }
+  return out;
+}
+
+// City of Cambridge: one page per week.
+async function cambridge(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  const out = [];
+  for (let w = 0; w < Math.ceil(ctx.daysAhead / 7); w++) {
+    const d = addDays(today, w * 7).replace(/-/g, '');
+    const html = await ctx.fetchText(`https://www.cambridgema.gov/citycalendar?view=Week&start=${d}T000000&page=1&resultsperpage=300`);
+    for (const li of html.split('<li class="eventItem">').slice(1)) {
+      const dt = (li.match(/<time datetime="(\d{4}-\d{2}-\d{2})[ T]/) || [])[1];
+      const tm = clock(strip((li.match(/<time[^>]*>([\s\S]*?)<\/time>/) || [])[1]));
+      const a = li.match(/href="(\/citycalendar\/view\.aspx\?guid=[^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+      if (!dt || !a) continue;
+      const title = strip(a[2]);
+      if (CIVIC_NOISE.test(title) || TOWN_NOISE.test(title)) continue;
+      const loc = strip((li.match(/<em class="location">([\s\S]*?)<\/em>/) || [])[1]);
+      const desc = strip((li.match(/<p>([\s\S]*?)<\/p>/) || [])[1]);
+      out.push({ title, start: `${dt}T${tm || '00:00'}`, allDay: !tm, venue: loc.replace(/\s+\d+\s+[\w .]+(Cambridge|Boston|Somerville),?\s*MA\s*\d{5}$/i, '').slice(0, 90) || 'Cambridge', address: loc, url: `https://www.cambridgema.gov${a[1].replace(/&amp;/g, '&')}`, desc, free: /\bfree\b/i.test(desc) || undefined });
+    }
+    await sleep(300);
+  }
+  return out;
+}
+
+// Museum of Fine Arts: program pages (music, film, talks, family…).
+async function mfa(src, ctx) {
+  const out = [];
+  for (const section of src.sections || ['music', 'film', 'gallery-tours-and-talks', 'community-programs', 'special-event']) {
+    let html;
+    try { html = await ctx.fetchText(`https://www.mfa.org/programs/${section}`); } catch { continue; }
+    for (const w of html.split('<div class="well">').slice(1)) {
+      const a = w.match(/<h3[^>]*>\s*<a href="([^"]+)">([\s\S]*?)<\/a>/);
+      const range = (w.match(/date-display-range">([\s\S]*?)<\/span>/) || w.match(/date-display-single">([\s\S]*?)<\/span>/) || [])[1];
+      if (!a || !range) continue;
+      const [dayPart, timePart = ''] = range.split(/<br\s*\/?>/i).map(strip);
+      const day = dayOf(dayPart);
+      if (!day) continue;
+      const [t0, t1] = timeRange(timePart);
+      const desc = strip((w.match(/<\/div>\s*<p>([\s\S]*?)<\/p>/) || [])[1]);
+      out.push({
+        title: strip(a[2]), start: `${day}T${t0 || '00:00'}`, end: t1 ? `${day}T${t1}` : null, allDay: !t0,
+        venue: 'Museum of Fine Arts, Boston', address: '465 Huntington Ave, Boston, MA 02115',
+        url: `https://www.mfa.org${a[1]}`, desc, tags: [strip((w.match(/col-lg-8">\s*([^<]+)</) || [])[1]), section],
+        free: /\bfree\b/i.test(desc) || undefined,
+      });
+    }
+    await sleep(300);
+  }
+  return out;
+}
+
+// ICA Boston: calendar teasers ("Sat, Dec 19, 11 AM"), one card per showtime.
+async function ica(src, ctx) {
+  const html = await ctx.fetchText('https://www.icaboston.org/calendar/');
+  const out = [];
+  for (const t of html.split('node-event view-mode').slice(1)) {
+    const a = t.match(/<h3 class="teaser-title">\s*<a href="([^"]+)">([\s\S]*?)<\/a>/);
+    if (!a) continue;
+    const types = [...t.split('field-name-title')[0].matchAll(/rel="tag">([^<]+)</g)].map(m => strip(m[1]));
+    for (const m of [...t.matchAll(/event-date-display">([\s\S]*?)<\/div>/g)].slice(0, 6)) {
+      const txt = strip(m[1]);
+      const day = dayOf(txt.replace(/^[A-Za-z]+,\s*/, ''));
+      if (!day) continue;
+      const [tm, tEnd] = timeRange((txt.match(/,\s*(\d{1,2}(?::\d\d)?\s*(?:[AP]M)?\s*(?:[–-]\s*\d{1,2}(?::\d\d)?\s*)?[AP]M)\s*$/i) || [])[1] || '');
+      out.push({ title: strip(a[2]), start: `${day}T${tm || '00:00'}`, end: tEnd ? `${day}T${tEnd}` : null, allDay: !tm, venue: 'ICA Boston', address: '25 Harbor Shore Dr, Boston, MA 02210', url: a[1], tags: types, hintCats: types.some(x => /kids|family/i.test(x)) ? ['kids'] : [] });
+    }
+  }
+  return out;
+}
+
+// Museum of Science: the events list the museum's own page loads.
+async function mos(src, ctx) {
+  const results = [];
+  for (let page = 0; page < 6; page++) { // the API serves at most 18 per page
+    const j = await ctx.fetchJson(`https://www.mos.org/api/v1/event-listing/event_detail/96+101/all/all/all/all?items_per_page=18&sort_by=date_asc&page=${page}`);
+    results.push(...(j.results || []));
+    if ((j.results || []).length < 18) break;
+  }
+  const out = [];
+  for (const { event_listing: h } of results) {
+    const href = (h.match(/href="(\/[^"]+)"/) || [])[1];
+    const bits = strip(h.replace(/<[^>]+>/g, '|')).split('|').map(x => x.trim()).filter(Boolean).filter(x => x !== 'Image');
+    const di = bits.findIndex(x => dayOf(x) && /\d{4}|day,/.test(x));
+    if (di < 0) continue;
+    const day = dayOf(bits[di]);
+    const [t0, t1] = /\d{1,2}(:\d\d)?\s*(–|-)|[ap]m/i.test(bits[di + 1] || '') ? timeRange(bits[di + 1]) : timeRange((bits[di].split(' at ')[1]) || '');
+    let title = bits[di + (t0 ? 2 : 1)];
+    if (title && title.length > 100 && href) title = href.split('/').pop().replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+    if (!day || !title) continue;
+    out.push({ title, start: `${day}T${t0 || '00:00'}`, end: t1 ? `${day}T${t1}` : null, allDay: !t0, venue: 'Museum of Science', address: '1 Science Park, Boston, MA 02114', url: href ? `https://www.mos.org${href}` : 'https://www.mos.org/events', desc: bits[di + (t0 ? 3 : 2)] || '', tags: [bits[di - 1] || 'Event'] });
+  }
+  return out;
+}
+
+export const EVENT_ADAPTERS = { 'mass-audubon': massAudubon, somerville, cambridge, mfa, ica, mos, civicplus,  ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
 
 /* ---------------- Editorial headlines (title + link only) ---------------- */
 
