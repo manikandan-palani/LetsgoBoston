@@ -1,0 +1,15 @@
+{
+  "name": "letsgo-boston",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ultra-fast guide to every event in Greater Boston, Rhode Island and southern New Hampshire. Static site, rebuilt every hour.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/build.mjs --demo",
+    "dev": "node scripts/build.mjs --demo && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "LetsGo Boston",
+  "tagline": "Everything happening in and around Boston. Updated every hour.",
+  "url": "https://manikandan-palani.github.io/LetsgoBoston",
+  "themeColor": "#ff5a36",
+  "daysAhead": 30,
+  "shop": {
+    "_how": "HIDDEN for now. To show it: change enabled to true, fill in title, text, price, link (and image if you like), then commit.",
+    "enabled": false,
+    "label": "Shop",
+    "title": "The LetsGo Boston Pocket Map",
+    "text": "A fold-out map of 100 free things to do around Boston, from the Freedom Trail to the Cape.",
+    "price": "$12",
+    "cta": "Buy now",
+    "link": "https://buy.stripe.com/test_your_link",
+    "image": ""
+  },
+  "ads": {
+    "_how": "Three ad spaces. Each one has a mode: forsale (shows 'This space is for sale' and points to your email), house (an ad you sold: fill title, text, cta, link, image), adsense (Google AdSense), or off.",
+    "contactEmail": "letsgonyc2026@gmail.com",
+    "adsenseClient": "ca-pub-XXXXXXXXXXXXXXXX",
+    "top": {
+      "_where": "slim banner above Don't miss",
+      "mode": "forsale",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    },
+    "side": {
+      "_where": "card right under your shop",
+      "mode": "forsale",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    },
+    "list": {
+      "_where": "card between events in the list (off to keep it clean)",
+      "mode": "off",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    }
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+%%GSV%%
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<link rel="canonical" href="%%CANONICAL%%">
+<meta name="theme-color" content="%%THEME%%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:url" content="%%CANONICAL%%">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="%%BASE%%icon.svg" type="image/svg+xml">
+<link rel="manifest" href="%%BASE%%manifest.webmanifest">
+<link rel="preload" href="%%BASE%%data/soon.json" as="fetch" crossorigin>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>%%CSS%%</style>
+<script type="application/ld+json">%%JSONLD%%</script>
+</head>
+<body>
+%%ICONS%%
+<a class="skip" href="#results">Skip to events</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="%%BASE%%" aria-label="%%NAME%% home">
+      <span class="logo-mark"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><use href="#i-logo"/></svg></span>
+      <span class="wordmark">%%NAME%%</span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search: jazz, dinosaurs, Somerville, free yoga…" autocomplete="off" enterkeyhint="search" aria-label="Search events">
+      <kbd class="kbd">/</kbd>
+    </label>
+    <button id="savedBtn" class="icon-btn" type="button" aria-pressed="false" title="My saved events"><span aria-hidden="true">♥</span><span class="sr">Saved events</span><em id="savedCount"></em></button>
+    <button id="themeBtn" class="icon-btn" type="button" title="Light / dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><span class="sr">Switch light or dark mode</span></button>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="main">
+    <div class="hero">
+      <h1 id="h1">%%H1%%</h1>
+      <p class="sub"><b id="count">%%COUNT%%</b> <span id="countLbl">things to do</span> <span class="upd" id="updated"></span></p>
+    </div>
+
+    <nav class="filters" aria-label="Find events">
+      <div class="row">
+        <span class="lbl">When?</span>
+        <div class="pills" id="when" role="group" aria-label="When">
+          <button type="button" data-when="now"><i class="pulse"></i>Right now</button>
+          <button type="button" data-when="today">Today</button>
+          <button type="button" data-when="tonight">🌙 Tonight</button>
+          <button type="button" data-when="tomorrow">Tomorrow</button>
+          <button type="button" data-when="weekend">🎈 Weekend</button>
+          <button type="button" data-when="week">Next 7 days</button>
+          <label class="pill-date"><span>📅 Pick a day</span><input type="date" id="date" aria-label="Pick a day"></label>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lbl">Where?</span>
+        <div class="pills" id="where" role="group" aria-label="Where">
+          <button type="button" data-b="">All of Greater Boston</button>
+%%AREAPILLS%%
+          <button type="button" data-near="1">📍 Near me</button>
+        </div>
+      </div>
+      <div class="row row-what">
+        <span class="lbl">What?</span>
+        <div class="tiles" id="what" role="group" aria-label="What"></div>
+      </div>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" id="free"><span class="track"></span><span>💸 Free only</span></label>
+        <label class="switch"><input type="checkbox" id="kids"><span class="track"></span><span><svg class="ic sm" aria-hidden="true"><use href="#i-kids"/></svg>Good for kids</span></label>
+        <button type="button" id="reset" class="link-btn" hidden>Clear all ✕</button>
+      </div>
+    </nav>
+
+    <div id="adTop" class="ad-top" hidden></div>
+    <section id="highlights" class="highlights" hidden aria-label="Highlights"></section>
+    <div id="results" class="results" aria-live="polite">%%LIST%%</div>
+    <div id="more" class="more" aria-hidden="true"></div>
+  </section>
+
+  <aside class="side" aria-label="More">
+    <div id="shopSlot" class="shop-slot"></div>
+    <section class="box" id="newsBox" hidden><h2>📰 Around Boston</h2><ul id="news" class="news"></ul></section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>%%NAME%%</b>: %%TAGLINE%%</p>
+    <p class="small">Event data comes from public sources: Boston Public Library, the City of Boston, Ticketmaster, university and college calendars, museums, parks and local nonprofits across Greater Boston, Rhode Island and southern New Hampshire. Always check the organizer's page before you go. <a href="%%BASE%%data/status.json">Data status</a></p>
+    <nav class="small seo-links" aria-label="Browse">
+      <a href="%%BASE%%tonight/">Tonight</a> · <a href="%%BASE%%this-weekend/">This weekend</a> · <a href="%%BASE%%free/">Free</a> · <a href="%%BASE%%kids/">Kids</a> ·
+      %%AREALINKS%%
+    </nav>
+    <nav class="small legal" aria-label="Site information"><a href="%%BASE%%privacy/">Privacy</a> · <a href="%%BASE%%terms/">Terms</a> · <a href="%%BASE%%accessibility/">Accessibility</a> · <a href="%%BASE%%contact/">Contact</a> · <a href="%%BASE%%contact/">Remove a listing</a></nav>
+    <p class="small">%%NAME%% is independent and isn't affiliated with the organizers listed. © %%YEAR%% %%NAME%%</p>
+  </div>
+</footer>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="cfg" type="application/json">%%CONFIG%%</script>
+<script id="st" type="application/json">%%STATE%%</script>
+<script>window.BASE='%%BASE%%';
+%%JS%%</script>
+</body>
+</html>

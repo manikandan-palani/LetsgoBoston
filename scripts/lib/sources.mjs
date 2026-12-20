@@ -1,0 +1,397 @@
+// One adapter per kind of feed. Each returns an array of raw events:
+// { title, start, end, allDay, venue, address, zip, borough, lat, lon, url, image, desc, tags,
+//   hintCats, priceMin, priceMax, price, free, kids }
+import { parseICS, parseRSS } from './parsers.mjs';
+import { normTime, toNyLocal, nowNy, addDays, sleep, cleanText } from './util.mjs';
+
+import { CENTER } from './region.mjs';
+
+const latLon = str => {
+  const m = String(str || '').match(/(-?\d+\.\d+)\s*[, ]\s*(-?\d+\.\d+)/);
+  return m ? { lat: +(+m[1]).toFixed(5), lon: +(+m[2]).toFixed(5) } : {};
+};
+const decode = s => String(s || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+/* ---------------- Ticketmaster Discovery API ---------------- */
+
+const TM_SKIP = /\b(parking|parking pass|premium seating|suite|vip package|upsell|add.?on|gift card|voucher|hotel package)\b/i;
+const TM_SEG = { Music: 'music', Sports: 'sports', Film: 'film', 'Arts & Theatre': 'theater' };
+const TM_GENRE = { Comedy: 'comedy', 'Fine Art': 'art', Family: 'kids', 'Children\'s Theatre': 'kids', Magic: 'theater', Dance: 'theater', Circus: 'kids' };
+
+async function ticketmaster(src, ctx) {
+  const key = process.env[src.keyEnv || 'TICKETMASTER_KEY'];
+  if (!key) { ctx.log(`  ${src.id}: no ${src.keyEnv} set, skipping`); return []; }
+  const out = [];
+  const startDay = nowNy().slice(0, 10);
+  const windowDays = src.windowDays || 2;
+  const lat = src.lat ?? CENTER.lat, lon = src.lon ?? CENTER.lon, radius = src.radius || 70;
+  for (let d = 0; d < ctx.daysAhead; d += windowDays) {
+    const from = new Date(`${addDays(startDay, d)}T05:00:00Z`).toISOString().replace('.000', '');
+    const to = new Date(`${addDays(startDay, Math.min(d + windowDays, ctx.daysAhead))}T05:00:00Z`).toISOString().replace('.000', '');
+    for (let page = 0; page < 5; page++) {
+      const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${key}&latlong=${lat},${lon}&radius=${radius}&unit=miles&size=199&page=${page}&sort=date,asc&locale=*&startDateTime=${from}&endDateTime=${to}`;
+      const j = await ctx.fetchJson(url);
+      for (const e of j?._embedded?.events || []) {
+        if (TM_SKIP.test(e.name)) continue;
+        const v = e._embedded?.venues?.[0] || {};
+        const c = e.classifications?.[0] || {};
+        const st = e.dates?.start || {};
+        if (!st.localDate) continue;
+        const img = (e.images || []).filter(i => i.ratio === '16_9' && i.width >= 500).sort((a, b) => a.width - b.width)[0] || e.images?.[0];
+        const pr = e.priceRanges?.[0];
+        out.push({
+          title: e.name,
+          start: `${st.localDate}T${(st.localTime || '00:00').slice(0, 5)}`,
+          allDay: !st.localTime || st.noSpecificTime || st.timeTBA,
+          venue: v.name,
+          address: [v.address?.line1, v.city?.name, v.state?.stateCode, v.postalCode].filter(Boolean).join(', '),
+          zip: v.postalCode,
+          lat: v.location ? +(+v.location.latitude).toFixed(5) : undefined,
+          lon: v.location ? +(+v.location.longitude).toFixed(5) : undefined,
+          url: e.url,
+          image: img?.url,
+          desc: e.info || e.pleaseNote || [c.segment?.name, c.genre?.name, c.subGenre?.name].filter(n => n && n !== 'Undefined').join(' · '),
+          tags: [c.segment?.name, c.genre?.name, c.subGenre?.name].filter(n => n && n !== 'Undefined'),
+          hintCats: [TM_GENRE[c.genre?.name], TM_SEG[c.segment?.name], c.family ? 'kids' : null].filter(Boolean),
+          priceMin: pr?.min, priceMax: pr?.max,
+          kids: c.family || undefined,
+        });
+      }
+      await sleep(260); // stay under 5 requests/second
+      if (page + 1 >= (j?.page?.totalPages || 0)) break;
+    }
+  }
+  return out;
+}
+
+/* ---------------- SeatGeek ---------------- */
+
+const SG_TYPE = { concert: 'music', music_festival: 'music', comedy: 'comedy', theater: 'theater', broadway_tickets_national: 'theater', classical: 'music', family: 'kids', dance_performance_tour: 'theater', film: 'film' };
+
+async function seatgeek(src, ctx) {
+  const id = process.env[src.keyEnv || 'SEATGEEK_CLIENT_ID'];
+  if (!id) { ctx.log(`  ${src.id}: no ${src.keyEnv} set, skipping`); return []; }
+  const today = nowNy().slice(0, 10);
+  const out = [];
+  const lat = src.lat ?? CENTER.lat, lon = src.lon ?? CENTER.lon, radius = src.radius || 70;
+  for (let page = 1; page <= 20; page++) {
+    const url = `https://api.seatgeek.com/2/events?client_id=${id}&lat=${lat}&lon=${lon}&range=${radius}mi&per_page=100&page=${page}&sort=datetime_local.asc&datetime_local.gte=${today}&datetime_local.lt=${addDays(today, ctx.daysAhead)}`;
+    const j = await ctx.fetchJson(url);
+    for (const e of j.events || []) {
+      const v = e.venue || {};
+      out.push({
+        title: e.title,
+        start: normTime(e.datetime_local),
+        allDay: e.time_tbd,
+        venue: v.name,
+        address: [v.address, v.extended_address].filter(Boolean).join(', '),
+        zip: v.postal_code,
+        lat: v.location?.lat, lon: v.location?.lon,
+        url: e.url,
+        image: e.performers?.[0]?.image,
+        desc: (e.taxonomies || []).map(t => t.name.replace(/_/g, ' ')).join(' · '),
+        tags: (e.taxonomies || []).map(t => t.name),
+        hintCats: [SG_TYPE[e.type] || (e.taxonomies?.[0]?.name === 'sports' ? 'sports' : null)].filter(Boolean),
+        priceMin: e.stats?.lowest_price ?? undefined, priceMax: e.stats?.highest_price ?? undefined,
+      });
+    }
+    if (!j.events?.length || page * 100 >= (j.meta?.total || 0)) break;
+    await sleep(300);
+  }
+  return out;
+}
+
+/* ---------------- RSS event calendars (LiveWhale etc.) ---------------- */
+
+const AUDIENCE_PRIVATE = /^(students?|faculty|staff|alumni|members only|current students|employees)$/i;
+const AUDIENCE_PUBLIC = /public|everyone|community|free/i;
+
+async function rssEvents(src, ctx) {
+  const items = parseRSS(await ctx.fetchText(src.url));
+  return items.map(it => {
+    if (src.publicOnly && it.categories.some(c => AUDIENCE_PRIVATE.test(c)) && !it.categories.some(c => AUDIENCE_PUBLIC.test(c))) return null;
+    if (it.allDay && !it.location) return null; // academic deadlines etc.
+    const start = it.pubDate ? toNyLocal(new Date(it.pubDate)) : null;
+    // LiveWhale writes "Venue ADDRESS:street, city" into one field
+    const [venue, addr = ''] = String(it.location || '').split(/\s*ADDRESS:\s*/i);
+    return {
+      title: it.title,
+      start,
+      end: it.ends ? (/^\d{4}-/.test(it.ends) ? normTime(it.ends) : toNyLocal(new Date(it.ends))) : null,
+      allDay: it.allDay,
+      venue: venue.trim() || addr.split(',')[0],
+      address: addr.trim(),
+      ...latLon(it.point),
+      url: it.link,
+      image: it.image,
+      desc: it.description,
+      tags: it.categories,
+    };
+  }).filter(Boolean);
+}
+
+/* ---------------- iCalendar feeds ---------------- */
+
+async function ics(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  return parseICS(await ctx.fetchText(src.url)).map(v => {
+    const s = v.DTSTART?.t;
+    if (!s) return null;
+    let end = v.DTEND?.t || null;
+    // An event running for days (e.g. a donation drive) shows from today, not from the past.
+    const start = s.slice(0, 10) < today && end && end.slice(0, 10) >= today ? `${today}T${s.slice(11)}` : s;
+    const loc = (v.LOCATION || '').replace(/\n/g, ', ');
+    return {
+      title: v.SUMMARY,
+      start, end,
+      allDay: v.DTSTART.allDay,
+      venue: loc.split(',')[0],
+      address: loc,
+      url: v.URL || (v.DESCRIPTION?.match(/https?:\/\/\S+/) || [])[0],
+      desc: v.DESCRIPTION,
+      tags: v.CATEGORIES || [],
+      ...latLon(v.GEO?.replace(';', ',')),
+    };
+  }).filter(Boolean);
+}
+
+/* ---------------- WordPress "The Events Calendar" REST API ---------------- */
+
+async function tribe(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  const out = [];
+  for (let page = 1; page <= 6; page++) {
+    const url = `${src.url.replace(/\/$/, '')}/wp-json/tribe/events/v1/events?per_page=50&page=${page}&start_date=${today}&end_date=${addDays(today, ctx.daysAhead)}`;
+    let j;
+    try { j = await ctx.fetchJson(url); } catch (e) { if (page > 1) break; throw e; }
+    for (const e of j.events || []) {
+      const v = Array.isArray(e.venue) ? {} : (e.venue || {});
+      const cost = e.cost_details?.values?.map(Number).filter(n => !isNaN(n)) || [];
+      out.push({
+        title: e.title,
+        start: normTime(e.start_date),
+        end: normTime(e.end_date),
+        allDay: !!e.all_day,
+        venue: v.venue,
+        address: [v.address, v.city, v.zip].filter(Boolean).join(', '),
+        zip: v.zip,
+        lat: v.geo_lat ? +(+v.geo_lat).toFixed(5) : undefined,
+        lon: v.geo_lng ? +(+v.geo_lng).toFixed(5) : undefined,
+        url: e.url,
+        image: e.image?.url,
+        desc: e.excerpt || e.description,
+        tags: [...(e.categories || []), ...(e.tags || [])].map(t => t.name),
+        price: /free/i.test(e.cost || '') ? 'Free' : cleanText(e.cost || '', 30),
+        priceMin: cost.length ? Math.min(...cost) : (/free/i.test(e.cost || '') ? 0 : undefined),
+        priceMax: cost.length ? Math.max(...cost) : undefined,
+      });
+    }
+    if (page >= (j.total_pages || 1)) break;
+  }
+  return out;
+}
+
+/* ---------------- Localist (used by many universities) ---------------- */
+
+async function localist(src, ctx) {
+  const out = [];
+  const qs = new URLSearchParams(Object.entries(src.params || {}).filter(([, v]) => v));
+  for (let page = 1; page <= 5; page++) {
+    const j = await ctx.fetchJson(`${src.url.replace(/\/$/, '')}/api/2/events?days=${Math.min(ctx.daysAhead, 31)}&pp=100&page=${page}&${qs}`);
+    for (const { event: e } of j.events || []) {
+      for (const { event_instance: inst } of (e.event_instances || []).slice(0, 5)) {
+        out.push({
+          title: e.title,
+          start: normTime(inst.start),
+          end: normTime(inst.end),
+          allDay: inst.all_day,
+          venue: e.location_name,
+          address: [e.address, e.geo?.city, e.geo?.zip].filter(Boolean).join(', '),
+          zip: e.geo?.zip,
+          lat: e.geo?.latitude ? +e.geo.latitude : undefined,
+          lon: e.geo?.longitude ? +e.geo.longitude : undefined,
+          url: e.localist_url || e.url,
+          image: e.photo_url,
+          desc: e.description_text,
+          tags: (e.filters?.event_types || []).map(t => t.name),
+          free: e.free || undefined,
+          price: e.free ? 'Free' : cleanText(e.ticket_cost || '', 30),
+        });
+      }
+    }
+    if (page >= (j.page?.total || 1)) break;
+  }
+  return out;
+}
+
+// Campus calendars carry deadlines, trainings and away games. Keep only public things to do.
+const CAMPUS_NOISE = /\b(orientation|info(rmation)? session|deadline|last day|application|semester|term (ends|begins)|university (designated )?holiday|holiday,|supervisors?|trainings?|zoom|webinar|linkedin learning|office hours|registration (opens|closes)|add\/drop|commencement rehearsal|faculty meeting|staff meeting|contract|mandatory|financial aid|reading day|exam|classes (begin|end)|no classes|students? only|cunyworks|professional development|sim lab|ta -|fall \d{4}|spring \d{4}|winter \d{4}|copilot|ms teams|adobe express|customer service|task force|dissertation|thesis defen[cs]e|defen[cs]e:|qualifying exam|phd defense|board of trustees|hr |benefits|payroll|canvas|workday|blackboard|religious observance|advent|holy day|study break|residence hall|move.in|move.out|worship service|mass in|bible study|minyan|shabbat services|grand rounds|journal club|lab meeting|staff appreciation|retirement party|due!|support group|ed tech|funding opportunit(y|ies)|proposals? due)\b/i;
+const STUDENTS_ONLY = /\b(for (mit |harvard |bu |tufts |brown |uri |wpi )?(grad(uate)? |undergrad(uate)? |current |first.year |doctoral )?students|grad(uate)? students? (only|social|mixer)|undergrads? only|students? social|student org|club meeting|general (body )?meeting|finals week|reading period|iap opportunity)\b/i;
+const SPORT = /\b(basketball|hockey|swimming|diving|wrestling|track|soccer|lacrosse|volleyball|squash|fencing|rowing|tennis|softball|baseball|football|skiing|gymnastics|rifle|sailing)\b/i;
+const isAwayGame = t => SPORT.test(t) && /\s(at|@)\s+[A-Z]/.test(t);
+export function campusFilter(ev) {
+  if (!ev || CAMPUS_NOISE.test(ev.title || '') || STUDENTS_ONLY.test(ev.title || '') || isAwayGame(ev.title || '')) return null;
+  // Holidays and reminders: all-day, no place (religious observances, "registration opens"…).
+  if (ev.allDay && !String(ev.venue || '').trim() && !String(ev.address || '').trim()) return null;
+  if (/^(online|virtual|zoom|tbd|tba)$/i.test((ev.venue || '').trim())) return null;
+  // away games and trips: "Burlington, VT", "Hartford, CT" (outside the region)
+  if (/,\s*(?!(MA|RI|NH)\b)[A-Z]{2}\b/.test(ev.venue || '')) return null;
+  if (/\b(hartford|new haven|storrs|amherst|northampton|springfield|burlington, vt|orono|new york|washington,? dc|shanghai|abu dhabi|florence|paris|london|berlin|madrid|prague|sydney|tel aviv|talloires|dubai|singapore)\b/i.test(`${ev.venue || ''} ${ev.address || ''}`)) return null;
+  if (/^event address \d/i.test(ev.venue || '')) { ev.venue = (ev.address || '').replace(/^event address \d+,?\s*/i, '').split(',')[0]; ev.address = (ev.address || '').replace(/^event address \d+,?\s*/i, ''); }
+  return ev;
+}
+
+/* ---------------- BiblioCommons library events (Boston Public Library and others) ---------------- */
+
+const LIB_PRIVATE = /\b(staff only|closed to the public|board meeting|trustees meeting|esl class registration|tax help appointment|by appointment)\b/i;
+async function bibliocommons(src, ctx) {
+  const today = nowNy().slice(0, 10);
+  const until = addDays(today, ctx.daysAhead);
+  const out = [];
+  for (let page = 1; page <= 30; page++) {
+    const j = await ctx.fetchJson(`https://gateway.bibliocommons.com/v2/libraries/${src.library}/events?limit=100&page=${page}&startDate=${today}&endDate=${until}`);
+    const ent = j.entities || {};
+    for (const id of j.events?.items || []) {
+      const e = ent.events?.[id]; const d = e?.definition;
+      if (!d || d.isCancelled || LIB_PRIVATE.test(d.title || '')) continue;
+      const loc = ent.locations?.[d.branchLocationId] || ent.places?.[d.nonBranchLocationId] || {};
+      const a = loc.address || {};
+      const pt = loc.mapLocation?.centrePoint;
+      const aud = (d.audienceIds || []).map(x => ent.eventAudiences?.[x]?.name).filter(Boolean);
+      const types = (d.typeIds || []).map(x => ent.eventTypes?.[x]?.name).filter(Boolean);
+      const kidsOnly = aud.length && aud.every(n => /child|teen|family|baby|toddler|tween/i.test(n));
+      const branch = loc.name ? (src.branchPrefix && !/library/i.test(loc.name) ? `${src.branchPrefix} – ${loc.name}` : loc.name) : src.venue;
+      out.push({
+        title: d.title,
+        start: normTime(d.start),
+        end: normTime(d.end),
+        allDay: !/T\d/.test(d.start || ''),
+        venue: branch,
+        address: [[a.number, a.street].filter(Boolean).join(' '), a.city, [a.state, a.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+        zip: a.zip,
+        lat: pt?.lat ? +(+pt.lat).toFixed(5) : undefined,
+        lon: pt?.lng ? +(+pt.lng).toFixed(5) : undefined,
+        url: `https://${src.library}.bibliocommons.com/events/${id}`,
+        desc: d.description,
+        tags: [...types, ...aud],
+        hintCats: [/story ?time|early literacy/i.test(types.join()) || kidsOnly ? 'kids' : null, /concert/i.test(types.join()) ? 'music' : null, /film/i.test(types.join()) ? 'film' : null].filter(Boolean),
+        kids: kidsOnly || undefined,
+        free: true,
+      });
+    }
+    if (page >= (j.events?.pagination?.pages || 1)) break;
+    await sleep(150);
+  }
+  return out;
+}
+
+/* ---------------- Trumba calendars (Harvard Gazette, Tufts…) ---------------- */
+
+const TRUMBA_SKIP = /\b(deadlines? (&|and) reminders|religious observance|academic calendar)\b/i;
+async function trumba(src, ctx) {
+  const list = await ctx.fetchJson(`https://www.trumba.com/calendars/${src.calendar}.json`);
+  const today = nowNy().slice(0, 10);
+  const until = addDays(today, ctx.daysAhead);
+  return list.map(e => {
+    if (e.canceled || TRUMBA_SKIP.test(e.template || '') || /online|virtual/i.test(e.locationType || '') && !/in.person|hybrid/i.test(e.locationType || '')) return null;
+    const start = normTime(e.startDateTime);
+    if (!start || start.slice(0, 10) >= until) return null;
+    const field = name => decode(e.customFields?.find(f => f.label === name)?.value || '');
+    if (/^yes/i.test(field('Harvard Key Required'))) return null; // members only
+    const lines = decode(e.location).split('\n').map(x => x.trim()).filter(Boolean);
+    const mapQ = String(e.location || '').match(/maps\.google\.com\/\?q=([^"&]+)/)?.[1];
+    const cost = field('Cost');
+    const link = String(e.webLink || '').match(/href="([^"]+)"/)?.[1];
+    return {
+      title: decode(e.title),
+      start,
+      end: normTime(e.endDateTime),
+      allDay: e.allDay,
+      venue: lines[0] || src.venue,
+      address: mapQ ? decodeURIComponent(mapQ.replace(/\+/g, ' ')) : lines.slice(1).join(', '),
+      url: e.permaLinkUrl || link,
+      image: e.detailImage?.url || e.eventImage?.url,
+      desc: decode(e.description),
+      tags: [field('Gazette Classification'), field('Event Type'), e.categoryCalendar].join(',').split(/\s*,\s*/).filter(Boolean),
+      price: /^free/i.test(cost) ? 'Free' : cleanText(cost, 30),
+      free: /^free/i.test(cost) || undefined,
+    };
+  }).filter(Boolean);
+}
+
+/* ---------------- LiveWhale JSON (Brown and others) ---------------- */
+
+async function livewhale(src, ctx) {
+  const list = await ctx.fetchJson(`${src.url.replace(/\/$/, '')}/live/json/events/max/800/start_date/today/end_date/+${ctx.daysAhead}%20days/`);
+  return (Array.isArray(list) ? list : []).map(e => {
+    if (e.is_canceled || e.is_online && !e.location) return null;
+    const lat = +e.location_latitude, lon = +e.location_longitude;
+    return {
+      title: decode(e.title),
+      start: e.date_iso ? normTime(e.date_iso.slice(0, 16)) : null,
+      end: e.date2_iso ? normTime(e.date2_iso.slice(0, 16)) : null,
+      allDay: !!e.is_all_day,
+      venue: decode(e.location_title || e.location),
+      address: decode(e.location),
+      lat: lat ? +lat.toFixed(5) : undefined, lon: lon ? +lon.toFixed(5) : undefined,
+      url: e.url,
+      image: e.thumbnail,
+      desc: decode(e.summary || e.description || ''),
+      tags: [...(e.event_types || []), ...(e.tags || [])].map(t => typeof t === 'string' ? t : t?.title).filter(Boolean),
+      price: /free/i.test(e.cost || '') ? 'Free' : cleanText(decode(e.cost || ''), 30),
+      free: /^\s*free/i.test(e.cost || '') || undefined,
+    };
+  }).filter(Boolean);
+}
+
+/* ---------------- City of Boston calendar (boston.gov RSS) ---------------- */
+
+const CIVIC_NOISE = /\b(by phone|consultations?|enrollment assistance|de-escalation|training|clinic hours|abutters?|public meeting|community meeting|hearing|office hours|zoning|board of appeal|commission meeting|advisory (council|committee|group)|task force|working group|listening session|info(rmation)? session|webinar|virtual|budget|article 80|impact advisory|ballot|election|council meeting|planning (meeting|workshop))\b/i;
+async function bostonGov(src, ctx) {
+  const items = [];
+  for (let page = 0; page < (src.pages || 4); page++) {
+    const xml = await ctx.fetchText(`https://www.boston.gov/rss/events${page ? `?page=${page}` : ''}`);
+    const chunk = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m => m[1]);
+    if (!chunk.length) break;
+    items.push(...chunk);
+  }
+  return items.map(it => {
+    const tag = n => decode((it.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`)) || [])[1] || '');
+    const title = tag('title');
+    const raw = (it.match(/<description>([\s\S]*?)<\/description>/) || [])[1] || '';
+    const html = raw.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    if (CIVIC_NOISE.test(title) || /address-line1">\s*VIRTUAL/i.test(html)) return null;
+    // boston.gov writes local wall-clock time with a "Z" on the end: read it as local time.
+    const times = [...html.matchAll(/<time datetime="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/g)].map(m => m[1]);
+    if (!times.length) return null;
+    const span = cls => decode((html.match(new RegExp(`class="${cls}"[^>]*>([^<]*)<`)) || [])[1] || '');
+    const body = decode(html.replace(/[\s\S]*?<\/p>\s*<p>(?!<b>)/, '')).replace(/\s+/g, ' ');
+    return {
+      title,
+      start: times[0], end: times[1] && times[1] > times[0] ? times[1] : null,
+      venue: span('organization') || span('address-line1'),
+      address: [span('address-line1'), span('address-line2'), span('locality'), span('postal-code')].filter(Boolean).join(', '),
+      zip: span('postal-code'),
+      url: tag('link'),
+      desc: body,
+      free: /\bfree\b/i.test(body) || undefined,
+    };
+  }).filter(Boolean);
+}
+
+export const EVENT_ADAPTERS = { ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, bibliocommons, trumba, livewhale, 'boston-gov': bostonGov };
+
+/* ---------------- Editorial headlines (title + link only) ---------------- */
+
+const EVENTY = /\b(things to do|this weekend|weekend|events|festivals?|concerts?|shows?|markets?|holiday lights|exhibits?|exhibitions?|parades?|fairs?|museums?|live music|food|art|guide|best|where to|tickets|lineup|pop.?ups?|comedy|film|theaters?|broadway|free)\b/i;
+const NEWSY_BAD = /\b(dead|killed|murder|shooting|stabbed|police|arrest|charged|crash|fire|lawsuit|sued|indicted|court|council|mayor|budget|cuts?|strike|layoffs?)\b/i;
+
+export async function news(src, ctx) {
+  const items = parseRSS(await ctx.fetchText(src.url));
+  const weekAgo = Date.now() - 8 * 864e5;
+  return items
+    .filter(it => it.title && it.link && EVENTY.test(it.title) && !NEWSY_BAD.test(it.title))
+    .map(it => ({ title: cleanText(it.title, 120), url: it.link, date: it.pubDate ? new Date(it.pubDate).toISOString() : null, source: src.name, image: it.image || '' }))
+    .filter(it => !it.date || Date.parse(it.date) > weekAgo)
+    .slice(0, 6);
+}

@@ -1,0 +1,225 @@
+{
+  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: ticketmaster, seatgeek, bibliocommons, trumba, localist, livewhale, tribe, ics, rss-events, boston-gov, news. 'borough' is the area hint used when an event has no address (one of the area names in src/core.js). 'campus': true drops deadlines, trainings, online-only and away events. 'images': true shows the source's photos (only for sources whose terms allow it). 'enabled': false turns a source off.",
+  "sources": [
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster",
+      "type": "ticketmaster",
+      "keyEnv": "TICKETMASTER_KEY",
+      "images": true,
+      "_note": "One 70-mile circle around Boston reaches Providence, Worcester, Portsmouth NH and the Cape."
+    },
+    {
+      "id": "seatgeek",
+      "name": "SeatGeek",
+      "type": "seatgeek",
+      "keyEnv": "SEATGEEK_CLIENT_ID",
+      "images": true
+    },
+    {
+      "id": "bpl",
+      "name": "Boston Public Library",
+      "type": "bibliocommons",
+      "library": "bpl",
+      "branchPrefix": "BPL",
+      "borough": "Boston"
+    },
+    {
+      "id": "boston-gov",
+      "name": "City of Boston",
+      "type": "boston-gov",
+      "borough": "Boston"
+    },
+    {
+      "id": "greenway",
+      "name": "Rose Kennedy Greenway",
+      "type": "rss-events",
+      "url": "https://www.rosekennedygreenway.org/events/feed/",
+      "venue": "Rose Kennedy Greenway",
+      "address": "Boston, MA",
+      "borough": "Boston",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "ma250",
+      "name": "Massachusetts 250",
+      "type": "tribe",
+      "url": "https://massachusetts250.org",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "arboretum",
+      "name": "Arnold Arboretum",
+      "type": "tribe",
+      "url": "https://arboretum.harvard.edu",
+      "venue": "Arnold Arboretum",
+      "address": "125 Arborway, Boston, MA 02130",
+      "borough": "Boston",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "providence",
+      "name": "City of Providence",
+      "type": "tribe",
+      "url": "https://www.providenceri.gov",
+      "borough": "Rhode Island",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "north-of-boston",
+      "name": "North of Boston (Essex County)",
+      "type": "tribe",
+      "url": "https://northofboston.org",
+      "borough": "North Shore",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "new-bedford-light",
+      "name": "New Bedford Light community calendar",
+      "type": "tribe",
+      "url": "https://newbedfordlight.org",
+      "borough": "South Coast & Cape",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "mechanics-hall",
+      "name": "Mechanics Hall",
+      "type": "tribe",
+      "url": "https://mechanicshall.org",
+      "venue": "Mechanics Hall",
+      "address": "321 Main St, Worcester, MA 01608",
+      "borough": "Worcester area",
+      "defaultCategory": "music"
+    },
+    {
+      "id": "downtown-worcester",
+      "name": "Downtown Worcester",
+      "type": "tribe",
+      "url": "https://www.downtownworcester.org",
+      "borough": "Worcester area",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "ecori",
+      "name": "ecoRI News community calendar",
+      "type": "tribe",
+      "url": "https://ecori.org",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "harvard",
+      "name": "Harvard University",
+      "type": "trumba",
+      "calendar": "gazette",
+      "borough": "Cambridge & Somerville",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "tufts",
+      "name": "Tufts University",
+      "type": "trumba",
+      "calendar": "tufts",
+      "borough": "MetroWest & Lowell",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "mit",
+      "name": "MIT",
+      "type": "localist",
+      "url": "https://calendar.mit.edu",
+      "borough": "Cambridge & Somerville",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "bu",
+      "name": "Boston University",
+      "type": "localist",
+      "url": "https://butodayevents.bu.edu",
+      "borough": "Boston",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "northeastern",
+      "name": "Northeastern University",
+      "type": "localist",
+      "url": "https://calendar.northeastern.edu",
+      "borough": "Boston",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "massart",
+      "name": "MassArt",
+      "type": "localist",
+      "url": "https://calendar.massart.edu",
+      "borough": "Boston",
+      "defaultCategory": "art",
+      "campus": true
+    },
+    {
+      "id": "hsph",
+      "name": "Harvard Chan School of Public Health",
+      "type": "tribe",
+      "url": "https://hsph.harvard.edu",
+      "borough": "Boston",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "brown",
+      "name": "Brown University",
+      "type": "livewhale",
+      "url": "https://events.brown.edu",
+      "borough": "Rhode Island",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "wpi",
+      "name": "WPI",
+      "type": "ics",
+      "url": "https://www.wpi.edu/news/calendar/ical",
+      "borough": "Worcester area",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "holy-cross-prior",
+      "name": "Prior Performing Arts Center (Holy Cross)",
+      "type": "tribe",
+      "url": "https://priorperformingartscenter.holycross.edu",
+      "venue": "Prior Performing Arts Center",
+      "address": "1 College St, Worcester, MA 01610",
+      "borough": "Worcester area",
+      "defaultCategory": "theater"
+    },
+    {
+      "id": "uri",
+      "name": "University of Rhode Island",
+      "type": "localist",
+      "url": "https://events.uri.edu",
+      "borough": "Rhode Island",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "wheaton",
+      "name": "Wheaton College (Norton)",
+      "type": "trumba",
+      "calendar": "wheaton",
+      "borough": "South Coast & Cape",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "universalhub",
+      "name": "Universal Hub",
+      "type": "news",
+      "url": "https://www.universalhub.com/rss.xml"
+    }
+  ]
+}
