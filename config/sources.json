@@ -660,7 +660,9 @@
       "address": "New Shoreham (Block Island), RI",
       "defaultCategory": "learn",
       "free": true,
-      "_found": "libraries medium"
+      "_found": "libraries medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "brownell-library",
@@ -830,7 +832,9 @@
       "address": "Shrewsbury, MA",
       "defaultCategory": "learn",
       "free": true,
-      "_found": "libraries high"
+      "_found": "libraries high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "westborough-public-library",
@@ -1379,7 +1383,9 @@
       "address": "Boston, MA",
       "defaultCategory": "theater",
       "campus": true,
-      "_found": "colleges medium"
+      "_found": "colleges medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "massasoit-tribe",
@@ -1541,7 +1547,9 @@
       "url": "https://pvdfest.com",
       "address": "Providence, RI",
       "defaultCategory": "community",
-      "_found": "venues medium"
+      "_found": "venues medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "worcester-county-poetry",
@@ -1595,7 +1603,9 @@
       "url": "https://www.thecomedystudio.com",
       "address": "5 John F Kennedy St, Cambridge, MA",
       "defaultCategory": "comedy",
-      "_found": "venues medium"
+      "_found": "venues medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "lincoln-conservation",
@@ -1622,7 +1632,9 @@
       "url": "https://trails.actonma.gov",
       "address": "Acton, MA",
       "defaultCategory": "outdoors",
-      "_found": "venues medium"
+      "_found": "venues medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "walden-woods-project",
@@ -1694,7 +1706,9 @@
       "url": "https://www.newportrestoration.org",
       "address": "Newport, RI",
       "defaultCategory": "learn",
-      "_found": "venues high"
+      "_found": "venues high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "marblehead-town-events",
@@ -1703,7 +1717,9 @@
       "url": "https://marbleheadma.gov",
       "address": "Marblehead, MA",
       "defaultCategory": "community",
-      "_found": "venues medium"
+      "_found": "venues medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "city-of-framingham-calendar",
@@ -1748,7 +1764,9 @@
       "url": "https://www.weymouth.ma.us",
       "address": "Weymouth, MA",
       "defaultCategory": "community",
-      "_found": "towns high"
+      "_found": "towns high",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "town-of-falmouth-calendar",
@@ -1955,7 +1973,9 @@
       "url": "https://www.watertown-ma.gov",
       "address": "Watertown, MA",
       "defaultCategory": "community",
-      "_found": "towns medium"
+      "_found": "towns medium",
+      "enabled": false,
+      "_note": "Failed on the GitHub build 2026-12-20 (404/403/redirect)."
     },
     {
       "id": "town-of-winchester-calendar",
